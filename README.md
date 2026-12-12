@@ -23,7 +23,7 @@
 - ✅ Preconfigured **ESLint** rules
 - ✅ Ready-to-use **TypeScript** setup
 - ✅ Integrated **Prettier**
-- ✅ Supports **Flat Config (ESLint v9+)**
+- ✅ Supports **Flat Config (ESLint v9)**
 - ✅ Backward compatibility with **ESLint v8**
 - ✅ Works with `pnpm` monorepos
 
@@ -34,13 +34,13 @@
 ## Installation
 
 > [!TIP]
-> Recommended for **ESLint v9+ (Flat Config)** and **TypeScript v5+**:
+> Recommended for **ESLint v9 (Flat Config)** and **TypeScript v5.x**:
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint typescript prettier
+pnpm add -D @alexey-gara/ag-eslint-ts eslint 'typescript@^5' prettier
 ```
 
-For older IDEs that do **not support ESLint v9+ (Flat Config)** and/or **TypeScript v5+**  
+For older IDEs that do **not support ESLint v9 (Flat Config)** and/or **TypeScript 5.x**
 _(e.g., IDEA 2022.2 and earlier)_:
 
 ```bash
@@ -53,9 +53,9 @@ pnpm add -D @alexey-gara/ag-eslint-ts eslint@8.57.1 typescript@4.9.5 prettier@3.
 
 ### ESLint Setup
 
-#### Modern (Flat Config, ESLint v9+)
+#### Modern (Flat Config, ESLint v9)
 
-Create `eslint.config.mjs` in the root of your project (next to `project.json`):
+Create `eslint.config.mjs` in the root of your project (next to `package.json`):
 
 ```js
 import agConfig from '@alexey-gara/ag-eslint-ts';
@@ -67,6 +67,17 @@ export default [
       // your custom rules here
     }
   }
+];
+```
+
+The Pixi and `src`-layer dependency restrictions are available as an opt-in preset:
+
+```js
+import agArchitecture from '@alexey-gara/ag-eslint-ts/architecture';
+
+export default [
+  ...agConfig,
+  agArchitecture,
 ];
 ```
 
@@ -91,6 +102,15 @@ module.exports = {
     // your custom rules here
   }
 };
+```
+
+To enable the architecture restrictions with legacy ESLint, add the preset to `extends`:
+
+```js
+extends: [
+  require.resolve('@alexey-gara/ag-eslint-ts'),
+  require.resolve('@alexey-gara/ag-eslint-ts/architecture')
+]
 ```
 
 ---
@@ -136,7 +156,7 @@ Extend your `tsconfig.json`:
 Minimal project setup:
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint typescript prettier
+pnpm add -D @alexey-gara/ag-eslint-ts eslint 'typescript@^5' prettier
 ```
 
 `eslint.config.mjs`:

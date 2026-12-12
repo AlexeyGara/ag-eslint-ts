@@ -20,8 +20,6 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
-    "importsNotUsedAsValues": "error",
-
     /* Linting */
     // Enable all strict type-checking options.
     "strict": true,

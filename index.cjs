@@ -1,9 +1,8 @@
 /*
- * [WARNING:]
- * This eslint config is only for oldest IDEs (that not support eslint 9+) and real-time linting only; it is NOT USED by the CLI lint script for check and auto-fixing!
+ * Legacy eslintrc config for ESLint v8 and IDEs without Flat Config support.
+ * ESLint v9 defaults to Flat Config; legacy consumers must opt into eslintrc.
  */
 
-const path = require('path');
 const rules = require('./.eslint-rules.json');
 
 module.exports = function () {
@@ -24,6 +23,7 @@ module.exports = function () {
 			'plugin:import/recommended',
 			'plugin:import/typescript',
 			'plugin:@typescript-eslint/recommended',
+			'plugin:prettier/recommended',
 			//'plugin:jest/recommended'
 		],
 		settings: {
