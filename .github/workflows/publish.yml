@@ -49,6 +49,9 @@ jobs:
   publish:
     if: github.event_name == 'release'
     needs: verify
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
