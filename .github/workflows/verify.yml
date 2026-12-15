@@ -1,0 +1,43 @@
+name: Verify
+
+on:
+  workflow_call:
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node-version: 22
+            eslint-version: 8.57.1
+            typescript-version: 4.9.5
+            config: legacy
+          - node-version: 22
+            eslint-version: 8.57.1
+            typescript-version: 5.9
+            config: legacy
+          - node-version: 24
+            eslint-version: 9
+            typescript-version: 4.9.5
+            config: flat
+          - node-version: 24
+            eslint-version: 9
+            typescript-version: 5.9
+            config: flat
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install compatibility matrix
+        run: npm install --no-save --package-lock=false "eslint@${{ matrix.eslint-version }}" "typescript@${{ matrix.typescript-version }}" "prettier@^3.5.3"
+      - name: Lint a consumer fixture
+        run: npm test
+        env:
+          TEST_CONFIG: ${{ matrix.config }}
+      - name: Check published package contents
+        run: npm pack --dry-run
