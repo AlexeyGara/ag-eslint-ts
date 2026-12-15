@@ -59,7 +59,74 @@ jobs:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
       - name: Verify release tag matches package version
-        run: node -e "if ('v' + require('./package.json').version !== process.env.GITHUB_REF_NAME) process.exit(1)"
+        run: |
+          node -e '
+            const version = require("./package.json").version;
+            const escapedVersion = version.replace(/[.*+?^${}()|[\]\\]/g, "\\        run: node -e "if ('v' + require('./package.json').version !== process.env.GITHUB_REF_NAME) process.exit(1)"");
+            const tagPattern = new RegExp(`^v?${escapedVersion}name: Verify and publish to NPM
+on:
+  pull_request:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node-version: 22
+            eslint-version: 8.57.1
+            typescript-version: 4.9.5
+            config: legacy
+          - node-version: 22
+            eslint-version: 8.57.1
+            typescript-version: 5.9
+            config: legacy
+          - node-version: 24
+            eslint-version: 9
+            typescript-version: 4.9.5
+            config: flat
+          - node-version: 24
+            eslint-version: 9
+            typescript-version: 5.9
+            config: flat
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install compatibility matrix
+        run: npm install --no-save --package-lock=false "eslint@${{ matrix.eslint-version }}" "typescript@${{ matrix.typescript-version }}" "prettier@^3.5.3"
+      - name: Lint a consumer fixture
+        run: npm test
+        env:
+          TEST_CONFIG: ${{ matrix.config }}
+      - name: Check published package contents
+        run: npm pack --dry-run
+
+  publish:
+    if: github.event_name == 'release'
+    needs: verify
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+      - name: Verify release tag matches package version
+);
+            if (!tagPattern.test(process.env.GITHUB_REF_NAME)) process.exit(1);
+          '
       - run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
