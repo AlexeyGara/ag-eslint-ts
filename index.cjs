@@ -3,7 +3,10 @@
  * ESLint v9 defaults to Flat Config; legacy consumers must opt into eslintrc.
  */
 
-const rules = require('./.eslint-rules.json');
+const rules = {
+	...require('./.eslint-rules.json'),
+	...require('./architecture-rules.json'),
+};
 
 module.exports = function () {
 	return {

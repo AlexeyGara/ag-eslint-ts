@@ -3,8 +3,5 @@ module.exports = {
 	parserOptions: {
 		tsconfigRootDir: __dirname,
 	},
-	extends: [
-		require.resolve('../../../index.cjs'),
-		require.resolve('../../../architecture.cjs'),
-	],
+	extends: [require.resolve('../../../index.cjs')],
 };

@@ -4,7 +4,11 @@ import importPlugin from 'eslint-plugin-import';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 
 import { createRequire } from 'module';
-const rules = createRequire(import.meta.url)('./.eslint-rules.json');
+const loadRules = createRequire(import.meta.url);
+const rules = {
+	...loadRules('./.eslint-rules.json'),
+	...loadRules('./architecture-rules.json'),
+};
 
 export default esLintTS.config(
 	{

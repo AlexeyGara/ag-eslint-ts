@@ -70,13 +70,16 @@ export default [
 ];
 ```
 
-The Pixi and `src`-layer dependency restrictions are available as an opt-in preset:
+The Pixi and `src`-layer restrictions are included in the standard `agConfig`. IntelliJ IDEA receives them through the project ESLint configuration; it does not load `architecture-rules.json` directly.
+
+If you use a different flat config, add the architecture preset to that config:
 
 ```js
+import otherConfig from './eslint-base.mjs';
 import agArchitecture from '@alexey-gara/ag-eslint-ts/architecture';
 
 export default [
-  ...agConfig,
+  ...otherConfig,
   agArchitecture,
 ];
 ```
@@ -104,14 +107,7 @@ module.exports = {
 };
 ```
 
-To enable the architecture restrictions with legacy ESLint, add the preset to `extends`:
-
-```js
-extends: [
-  require.resolve('@alexey-gara/ag-eslint-ts'),
-  require.resolve('@alexey-gara/ag-eslint-ts/architecture')
-]
-```
+The standard legacy config includes architecture restrictions by default. If you use a different legacy config, add `@alexey-gara/ag-eslint-ts/architecture` to its `extends` list.
 
 ---
 
@@ -220,8 +216,9 @@ This configuration extends multiple rule sets and plugins and is based on:
 - `typescript-eslint` recommended rules
 - `eslint-plugin-import`
 - `@stylistic/eslint-plugin-ts`
-+ full list of rules are here [.eslint-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/.eslint-rules.json)
-+ inspect all rules - [https://alexeygara.github.io/ag-eslint-ts/rules](https://alexeygara.github.io/ag-eslint-ts/rules)
+- Base rules: [.eslint-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/.eslint-rules.json)
+- Architecture restrictions: [architecture-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/architecture-rules.json)
+- Inspect all rules: [configuration site](https://alexeygara.github.io/ag-eslint-ts/rules)
 
 To see the full resolved list of rules used in your project, run:
 
