@@ -1,8 +1,5 @@
-name: Verify and publish to NPM
+name: Publish to NPM
 on:
-  pull_request:
-  push:
-    branches: [main]
   release:
     types: [published]
 
@@ -13,7 +10,6 @@ jobs:
       contents: read
 
   publish:
-    if: github.event_name == 'release'
     needs: verify
     permissions:
       contents: read
