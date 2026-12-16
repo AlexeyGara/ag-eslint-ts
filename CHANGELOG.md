@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## [Unreleased]
+
+Changes merged in [PR #1](https://github.com/AlexeyGara/ag-eslint-ts/pull/1) on 2026-12-16.
+
+### Added
+
+- Add a dedicated architecture rules file and an `/architecture` package export for flat and legacy ESLint configs.
+- Include architecture restrictions in the default presets. These cover restricted imports, Pixi.js submodule access, and dependency direction between source layers.
+- Add flat and legacy consumer fixtures, rule-level tests for every non-architecture ESLint rule, and architecture rule tests for both config formats.
+- Add `tsconfig.base.json` for shared compiler options and `tsconfig.v5.json` for TypeScript 5+ with `verbatimModuleSyntax`.
+
+### Changed
+
+- Declare peer support for ESLint `^8.57.1 || ^9.0.0` and TypeScript `>=4.9.5 <6.0.0`.
+- Keep `tsconfig.json` compatible with TypeScript 4.9 and retain `importsNotUsedAsValues: "error"`; document that TypeScript 5+ consumers should extend `tsconfig.v5.json`.
+- Add `eslint-plugin-prettier/recommended` to the default flat and legacy ESLint presets.
+- Export and include the architecture and TypeScript config files in the published package.
+- Update README setup instructions for ESLint 8/9, the architecture preset, and TypeScript version-specific configs.
+
+### CI and release
+
+- Add reusable `verify.yml`, run it on pull requests and pushes to `main`, and call it from the release workflow.
+- Verify ESLint 8 with TypeScript 4.9/5.9 in legacy mode and ESLint 9 with TypeScript 4.9/5.9 in flat-config mode. Validate TypeScript config resolution, lint consumer fixtures, and check package contents with `npm pack --dry-run`.
+- Restrict publishing to published releases, require verification to pass first, and accept release tags with or without a leading `v`.
+- Scope workflow permissions to each job and retain `id-token: write` for npm publishing.
+
+### Fixed
+
+- Correct the `serve` script path to `.eslint-config-inspector`.
+- Remove the config's hard-coded TypeScript project root so it can resolve project settings from consuming repositories.
