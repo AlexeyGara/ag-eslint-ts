@@ -139,6 +139,444 @@
       "index": 6
     },
     {
+      "name": "ag-eslint config__eslint-plugin-prettier/recommended",
+      "plugins": {
+        "prettier": {}
+      },
+      "rules": {
+        "curly": 0,
+        "no-unexpected-multiline": 0,
+        "@stylistic/lines-around-comment": 0,
+        "@stylistic/max-len": 0,
+        "@stylistic/no-confusing-arrow": 0,
+        "@stylistic/no-mixed-operators": 0,
+        "@stylistic/no-tabs": 0,
+        "@stylistic/quotes": 0,
+        "@stylistic/js/lines-around-comment": 0,
+        "@stylistic/js/max-len": 0,
+        "@stylistic/js/no-confusing-arrow": 0,
+        "@stylistic/js/no-mixed-operators": 0,
+        "@stylistic/js/no-tabs": 0,
+        "@stylistic/js/quotes": 0,
+        "@stylistic/ts/lines-around-comment": 0,
+        "@stylistic/ts/quotes": 0,
+        "@typescript-eslint/lines-around-comment": 0,
+        "@typescript-eslint/quotes": 0,
+        "babel/quotes": 0,
+        "unicorn/template-indent": 0,
+        "vue/html-self-closing": 0,
+        "vue/max-len": 0,
+        "@babel/object-curly-spacing": "off",
+        "@babel/semi": "off",
+        "@html-eslint/attrs-newline": "off",
+        "@html-eslint/class-spacing": "off",
+        "@html-eslint/element-newline": "off",
+        "@html-eslint/indent": "off",
+        "@html-eslint/no-extra-spacing-attrs": "off",
+        "@html-eslint/no-extra-spacing-tags": "off",
+        "@html-eslint/no-extra-spacing-text": "off",
+        "@html-eslint/no-multiple-empty-lines": "off",
+        "@html-eslint/no-trailing-spaces": "off",
+        "@html-eslint/quotes": "off",
+        "@stylistic/array-bracket-newline": "off",
+        "@stylistic/array-bracket-spacing": "off",
+        "@stylistic/array-element-newline": "off",
+        "@stylistic/arrow-parens": "off",
+        "@stylistic/arrow-spacing": "off",
+        "@stylistic/block-spacing": "off",
+        "@stylistic/brace-style": "off",
+        "@stylistic/comma-dangle": "off",
+        "@stylistic/comma-spacing": "off",
+        "@stylistic/comma-style": "off",
+        "@stylistic/computed-property-spacing": "off",
+        "@stylistic/curly-newline": "off",
+        "@stylistic/dot-location": "off",
+        "@stylistic/eol-last": "off",
+        "@stylistic/func-call-spacing": "off",
+        "@stylistic/function-call-argument-newline": "off",
+        "@stylistic/function-call-spacing": "off",
+        "@stylistic/function-paren-newline": "off",
+        "@stylistic/generator-star-spacing": "off",
+        "@stylistic/implicit-arrow-linebreak": "off",
+        "@stylistic/indent": "off",
+        "@stylistic/jsx-quotes": "off",
+        "@stylistic/key-spacing": "off",
+        "@stylistic/keyword-spacing": "off",
+        "@stylistic/linebreak-style": "off",
+        "@stylistic/list-style": "off",
+        "@stylistic/max-statements-per-line": "off",
+        "@stylistic/multiline-ternary": "off",
+        "@stylistic/new-parens": "off",
+        "@stylistic/newline-per-chained-call": "off",
+        "@stylistic/no-extra-parens": "off",
+        "@stylistic/no-extra-semi": "off",
+        "@stylistic/no-floating-decimal": "off",
+        "@stylistic/no-mixed-spaces-and-tabs": "off",
+        "@stylistic/no-multi-spaces": "off",
+        "@stylistic/no-multiple-empty-lines": "off",
+        "@stylistic/no-trailing-spaces": "off",
+        "@stylistic/no-whitespace-before-property": "off",
+        "@stylistic/nonblock-statement-body-position": "off",
+        "@stylistic/object-curly-newline": "off",
+        "@stylistic/object-curly-spacing": "off",
+        "@stylistic/object-property-newline": "off",
+        "@stylistic/one-var-declaration-per-line": "off",
+        "@stylistic/operator-linebreak": "off",
+        "@stylistic/padded-blocks": "off",
+        "@stylistic/quote-props": "off",
+        "@stylistic/rest-spread-spacing": "off",
+        "@stylistic/semi": "off",
+        "@stylistic/semi-spacing": "off",
+        "@stylistic/semi-style": "off",
+        "@stylistic/space-before-blocks": "off",
+        "@stylistic/space-before-function-paren": "off",
+        "@stylistic/space-in-parens": "off",
+        "@stylistic/space-infix-ops": "off",
+        "@stylistic/space-unary-ops": "off",
+        "@stylistic/switch-colon-spacing": "off",
+        "@stylistic/template-curly-spacing": "off",
+        "@stylistic/template-tag-spacing": "off",
+        "@stylistic/wrap-iife": "off",
+        "@stylistic/wrap-regex": "off",
+        "@stylistic/yield-star-spacing": "off",
+        "@stylistic/member-delimiter-style": "off",
+        "@stylistic/type-annotation-spacing": "off",
+        "@stylistic/jsx-child-element-spacing": "off",
+        "@stylistic/jsx-closing-bracket-location": "off",
+        "@stylistic/jsx-closing-tag-location": "off",
+        "@stylistic/jsx-curly-newline": "off",
+        "@stylistic/jsx-curly-spacing": "off",
+        "@stylistic/jsx-equals-spacing": "off",
+        "@stylistic/jsx-first-prop-new-line": "off",
+        "@stylistic/jsx-indent": "off",
+        "@stylistic/jsx-indent-props": "off",
+        "@stylistic/jsx-max-props-per-line": "off",
+        "@stylistic/jsx-newline": "off",
+        "@stylistic/jsx-one-expression-per-line": "off",
+        "@stylistic/jsx-props-no-multi-spaces": "off",
+        "@stylistic/jsx-tag-spacing": "off",
+        "@stylistic/jsx-wrap-multilines": "off",
+        "@stylistic/indent-binary-ops": "off",
+        "@stylistic/type-generic-spacing": "off",
+        "@stylistic/type-named-tuple-spacing": "off",
+        "@stylistic/js/array-bracket-newline": "off",
+        "@stylistic/js/array-bracket-spacing": "off",
+        "@stylistic/js/array-element-newline": "off",
+        "@stylistic/js/arrow-parens": "off",
+        "@stylistic/js/arrow-spacing": "off",
+        "@stylistic/js/block-spacing": "off",
+        "@stylistic/js/brace-style": "off",
+        "@stylistic/js/comma-dangle": "off",
+        "@stylistic/js/comma-spacing": "off",
+        "@stylistic/js/comma-style": "off",
+        "@stylistic/js/computed-property-spacing": "off",
+        "@stylistic/js/dot-location": "off",
+        "@stylistic/js/eol-last": "off",
+        "@stylistic/js/func-call-spacing": "off",
+        "@stylistic/js/function-call-argument-newline": "off",
+        "@stylistic/js/function-call-spacing": "off",
+        "@stylistic/js/function-paren-newline": "off",
+        "@stylistic/js/generator-star-spacing": "off",
+        "@stylistic/js/implicit-arrow-linebreak": "off",
+        "@stylistic/js/indent": "off",
+        "@stylistic/js/jsx-quotes": "off",
+        "@stylistic/js/key-spacing": "off",
+        "@stylistic/js/keyword-spacing": "off",
+        "@stylistic/js/linebreak-style": "off",
+        "@stylistic/js/max-statements-per-line": "off",
+        "@stylistic/js/multiline-ternary": "off",
+        "@stylistic/js/new-parens": "off",
+        "@stylistic/js/newline-per-chained-call": "off",
+        "@stylistic/js/no-extra-parens": "off",
+        "@stylistic/js/no-extra-semi": "off",
+        "@stylistic/js/no-floating-decimal": "off",
+        "@stylistic/js/no-mixed-spaces-and-tabs": "off",
+        "@stylistic/js/no-multi-spaces": "off",
+        "@stylistic/js/no-multiple-empty-lines": "off",
+        "@stylistic/js/no-trailing-spaces": "off",
+        "@stylistic/js/no-whitespace-before-property": "off",
+        "@stylistic/js/nonblock-statement-body-position": "off",
+        "@stylistic/js/object-curly-newline": "off",
+        "@stylistic/js/object-curly-spacing": "off",
+        "@stylistic/js/object-property-newline": "off",
+        "@stylistic/js/one-var-declaration-per-line": "off",
+        "@stylistic/js/operator-linebreak": "off",
+        "@stylistic/js/padded-blocks": "off",
+        "@stylistic/js/quote-props": "off",
+        "@stylistic/js/rest-spread-spacing": "off",
+        "@stylistic/js/semi": "off",
+        "@stylistic/js/semi-spacing": "off",
+        "@stylistic/js/semi-style": "off",
+        "@stylistic/js/space-before-blocks": "off",
+        "@stylistic/js/space-before-function-paren": "off",
+        "@stylistic/js/space-in-parens": "off",
+        "@stylistic/js/space-infix-ops": "off",
+        "@stylistic/js/space-unary-ops": "off",
+        "@stylistic/js/switch-colon-spacing": "off",
+        "@stylistic/js/template-curly-spacing": "off",
+        "@stylistic/js/template-tag-spacing": "off",
+        "@stylistic/js/wrap-iife": "off",
+        "@stylistic/js/wrap-regex": "off",
+        "@stylistic/js/yield-star-spacing": "off",
+        "@stylistic/ts/block-spacing": "off",
+        "@stylistic/ts/brace-style": "off",
+        "@stylistic/ts/comma-dangle": "off",
+        "@stylistic/ts/comma-spacing": "off",
+        "@stylistic/ts/func-call-spacing": "off",
+        "@stylistic/ts/function-call-spacing": "off",
+        "@stylistic/ts/indent": "off",
+        "@stylistic/ts/key-spacing": "off",
+        "@stylistic/ts/keyword-spacing": "off",
+        "@stylistic/ts/member-delimiter-style": "off",
+        "@stylistic/ts/no-extra-parens": "off",
+        "@stylistic/ts/no-extra-semi": "off",
+        "@stylistic/ts/object-curly-spacing": "off",
+        "@stylistic/ts/semi": "off",
+        "@stylistic/ts/space-before-blocks": "off",
+        "@stylistic/ts/space-before-function-paren": "off",
+        "@stylistic/ts/space-infix-ops": "off",
+        "@stylistic/ts/type-annotation-spacing": "off",
+        "@stylistic/jsx/jsx-child-element-spacing": "off",
+        "@stylistic/jsx/jsx-closing-bracket-location": "off",
+        "@stylistic/jsx/jsx-closing-tag-location": "off",
+        "@stylistic/jsx/jsx-curly-newline": "off",
+        "@stylistic/jsx/jsx-curly-spacing": "off",
+        "@stylistic/jsx/jsx-equals-spacing": "off",
+        "@stylistic/jsx/jsx-first-prop-new-line": "off",
+        "@stylistic/jsx/jsx-indent": "off",
+        "@stylistic/jsx/jsx-indent-props": "off",
+        "@stylistic/jsx/jsx-max-props-per-line": "off",
+        "@stylistic/jsx/jsx-newline": "off",
+        "@stylistic/jsx/jsx-one-expression-per-line": "off",
+        "@stylistic/jsx/jsx-props-no-multi-spaces": "off",
+        "@stylistic/jsx/jsx-tag-spacing": "off",
+        "@stylistic/jsx/jsx-wrap-multilines": "off",
+        "@stylistic/plus/curly-newline": "off",
+        "@stylistic/plus/indent-binary-ops": "off",
+        "@stylistic/plus/type-generic-spacing": "off",
+        "@stylistic/plus/type-named-tuple-spacing": "off",
+        "@typescript-eslint/block-spacing": "off",
+        "@typescript-eslint/brace-style": "off",
+        "@typescript-eslint/comma-dangle": "off",
+        "@typescript-eslint/comma-spacing": "off",
+        "@typescript-eslint/func-call-spacing": "off",
+        "@typescript-eslint/indent": "off",
+        "@typescript-eslint/key-spacing": "off",
+        "@typescript-eslint/keyword-spacing": "off",
+        "@typescript-eslint/member-delimiter-style": "off",
+        "@typescript-eslint/no-extra-parens": "off",
+        "@typescript-eslint/no-extra-semi": "off",
+        "@typescript-eslint/object-curly-spacing": "off",
+        "@typescript-eslint/semi": "off",
+        "@typescript-eslint/space-before-blocks": "off",
+        "@typescript-eslint/space-before-function-paren": "off",
+        "@typescript-eslint/space-infix-ops": "off",
+        "@typescript-eslint/type-annotation-spacing": "off",
+        "@vitest/padding-around-after-all-blocks": "off",
+        "@vitest/padding-around-after-each-blocks": "off",
+        "@vitest/padding-around-all": "off",
+        "@vitest/padding-around-before-all-blocks": "off",
+        "@vitest/padding-around-before-each-blocks": "off",
+        "@vitest/padding-around-describe-blocks": "off",
+        "@vitest/padding-around-expect-groups": "off",
+        "@vitest/padding-around-test-blocks": "off",
+        "babel/object-curly-spacing": "off",
+        "babel/semi": "off",
+        "flowtype/boolean-style": "off",
+        "flowtype/delimiter-dangle": "off",
+        "flowtype/generic-spacing": "off",
+        "flowtype/object-type-curly-spacing": "off",
+        "flowtype/object-type-delimiter": "off",
+        "flowtype/quotes": "off",
+        "flowtype/semi": "off",
+        "flowtype/space-after-type-colon": "off",
+        "flowtype/space-before-generic-bracket": "off",
+        "flowtype/space-before-type-colon": "off",
+        "flowtype/union-intersection-spacing": "off",
+        "ft-flow/boolean-style": "off",
+        "ft-flow/delimiter-dangle": "off",
+        "ft-flow/generic-spacing": "off",
+        "ft-flow/object-type-curly-spacing": "off",
+        "ft-flow/object-type-delimiter": "off",
+        "ft-flow/quotes": "off",
+        "ft-flow/semi": "off",
+        "ft-flow/space-after-type-colon": "off",
+        "ft-flow/space-before-generic-bracket": "off",
+        "ft-flow/space-before-type-colon": "off",
+        "ft-flow/union-intersection-spacing": "off",
+        "html/attrs-newline": "off",
+        "html/class-spacing": "off",
+        "html/element-newline": "off",
+        "html/indent": "off",
+        "html/no-extra-spacing-attrs": "off",
+        "html/no-extra-spacing-tags": "off",
+        "html/no-extra-spacing-text": "off",
+        "html/no-multiple-empty-lines": "off",
+        "html/no-trailing-spaces": "off",
+        "html/quotes": "off",
+        "react/jsx-child-element-spacing": "off",
+        "react/jsx-closing-bracket-location": "off",
+        "react/jsx-closing-tag-location": "off",
+        "react/jsx-curly-newline": "off",
+        "react/jsx-curly-spacing": "off",
+        "react/jsx-equals-spacing": "off",
+        "react/jsx-first-prop-new-line": "off",
+        "react/jsx-indent": "off",
+        "react/jsx-indent-props": "off",
+        "react/jsx-max-props-per-line": "off",
+        "react/jsx-newline": "off",
+        "react/jsx-one-expression-per-line": "off",
+        "react/jsx-props-no-multi-spaces": "off",
+        "react/jsx-tag-spacing": "off",
+        "react/jsx-wrap-multilines": "off",
+        "standard/array-bracket-even-spacing": "off",
+        "standard/computed-property-even-spacing": "off",
+        "standard/object-curly-even-spacing": "off",
+        "unicorn/empty-brace-spaces": "off",
+        "unicorn/no-nested-ternary": "off",
+        "unicorn/number-literal-case": "off",
+        "vitest/padding-around-after-all-blocks": "off",
+        "vitest/padding-around-after-each-blocks": "off",
+        "vitest/padding-around-all": "off",
+        "vitest/padding-around-before-all-blocks": "off",
+        "vitest/padding-around-before-each-blocks": "off",
+        "vitest/padding-around-describe-blocks": "off",
+        "vitest/padding-around-expect-groups": "off",
+        "vitest/padding-around-test-blocks": "off",
+        "vue/array-bracket-newline": "off",
+        "vue/array-bracket-spacing": "off",
+        "vue/array-element-newline": "off",
+        "vue/arrow-spacing": "off",
+        "vue/block-spacing": "off",
+        "vue/block-tag-newline": "off",
+        "vue/brace-style": "off",
+        "vue/comma-dangle": "off",
+        "vue/comma-spacing": "off",
+        "vue/comma-style": "off",
+        "vue/dot-location": "off",
+        "vue/func-call-spacing": "off",
+        "vue/html-closing-bracket-newline": "off",
+        "vue/html-closing-bracket-spacing": "off",
+        "vue/html-end-tags": "off",
+        "vue/html-indent": "off",
+        "vue/html-quotes": "off",
+        "vue/key-spacing": "off",
+        "vue/keyword-spacing": "off",
+        "vue/max-attributes-per-line": "off",
+        "vue/multiline-html-element-content-newline": "off",
+        "vue/multiline-ternary": "off",
+        "vue/mustache-interpolation-spacing": "off",
+        "vue/no-extra-parens": "off",
+        "vue/no-multi-spaces": "off",
+        "vue/no-spaces-around-equal-signs-in-attribute": "off",
+        "vue/object-curly-newline": "off",
+        "vue/object-curly-spacing": "off",
+        "vue/object-property-newline": "off",
+        "vue/operator-linebreak": "off",
+        "vue/quote-props": "off",
+        "vue/script-indent": "off",
+        "vue/singleline-html-element-content-newline": "off",
+        "vue/space-in-parens": "off",
+        "vue/space-infix-ops": "off",
+        "vue/space-unary-ops": "off",
+        "vue/template-curly-spacing": "off",
+        "space-unary-word-ops": "off",
+        "generator-star": "off",
+        "no-comma-dangle": "off",
+        "no-reserved-keys": "off",
+        "no-space-before-semi": "off",
+        "no-wrap-func": "off",
+        "space-after-function-name": "off",
+        "space-before-function-parentheses": "off",
+        "space-in-brackets": "off",
+        "no-arrow-condition": "off",
+        "space-after-keywords": "off",
+        "space-before-keywords": "off",
+        "space-return-throw-case": "off",
+        "no-spaced-func": "off",
+        "indent-legacy": "off",
+        "array-bracket-newline": "off",
+        "array-bracket-spacing": "off",
+        "array-element-newline": "off",
+        "arrow-parens": "off",
+        "arrow-spacing": "off",
+        "block-spacing": "off",
+        "brace-style": "off",
+        "comma-dangle": "off",
+        "comma-spacing": "off",
+        "comma-style": "off",
+        "computed-property-spacing": "off",
+        "dot-location": "off",
+        "eol-last": "off",
+        "func-call-spacing": "off",
+        "function-call-argument-newline": "off",
+        "function-paren-newline": "off",
+        "generator-star-spacing": "off",
+        "implicit-arrow-linebreak": "off",
+        "indent": "off",
+        "jsx-quotes": "off",
+        "key-spacing": "off",
+        "keyword-spacing": "off",
+        "linebreak-style": "off",
+        "lines-around-comment": 0,
+        "max-len": 0,
+        "max-statements-per-line": "off",
+        "multiline-ternary": "off",
+        "new-parens": "off",
+        "newline-per-chained-call": "off",
+        "no-confusing-arrow": 0,
+        "no-extra-parens": "off",
+        "no-extra-semi": "off",
+        "no-floating-decimal": "off",
+        "no-mixed-operators": 0,
+        "no-mixed-spaces-and-tabs": "off",
+        "no-multi-spaces": "off",
+        "no-multiple-empty-lines": "off",
+        "no-tabs": 0,
+        "no-trailing-spaces": "off",
+        "no-whitespace-before-property": "off",
+        "nonblock-statement-body-position": "off",
+        "object-curly-newline": "off",
+        "object-curly-spacing": "off",
+        "object-property-newline": "off",
+        "one-var-declaration-per-line": "off",
+        "operator-linebreak": "off",
+        "padded-blocks": "off",
+        "quote-props": "off",
+        "quotes": 0,
+        "rest-spread-spacing": "off",
+        "semi": "off",
+        "semi-spacing": "off",
+        "semi-style": "off",
+        "space-before-blocks": "off",
+        "space-before-function-paren": "off",
+        "space-in-parens": "off",
+        "space-infix-ops": "off",
+        "space-unary-ops": "off",
+        "switch-colon-spacing": "off",
+        "template-curly-spacing": "off",
+        "template-tag-spacing": "off",
+        "wrap-iife": "off",
+        "wrap-regex": "off",
+        "yield-star-spacing": "off",
+        "react/jsx-space-before-closing": "off",
+        "arrow-body-style": 0,
+        "prefer-arrow-callback": 0,
+        "prettier/prettier": "error"
+      },
+      "files": [
+        "**/*.{ts,tsx}"
+      ],
+      "ignores": [
+        "dist",
+        "build/",
+        "temp/",
+        "node_modules/",
+        "vite.config.ts"
+      ],
+      "index": 7
+    },
+    {
       "name": "ag-eslint config",
       "files": [
         "**/*.{ts,tsx}"
@@ -386,7 +824,7 @@
               {
                 "from": "./node_modules/pixi.js",
                 "target": "./src/game",
-                "message": "Game -> Pixi dependency are blocked!"
+                "message": "Core -> Pixi dependency are blocked!"
               },
               {
                 "from": "./node_modules/pixi.js",
@@ -397,7 +835,7 @@
           }
         ]
       },
-      "index": 7
+      "index": 8
     }
   ],
   "rules": {
@@ -3657,7 +4095,7 @@
       "docs": {
         "description": "Require that function overload signatures be consecutive",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/adjacent-overload-signatures"
+        "url": "https://typescript-eslint.io/rules/adjacent-overload-signatures/"
       },
       "name": "@typescript-eslint/adjacent-overload-signatures",
       "plugin": "@typescript-eslint"
@@ -3667,7 +4105,7 @@
       "docs": {
         "description": "Require consistently using either `T[]` or `Array<T>` for arrays",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/array-type"
+        "url": "https://typescript-eslint.io/rules/array-type/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/array-type",
@@ -3679,7 +4117,7 @@
         "description": "Disallow awaiting a value that is not a Thenable",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/await-thenable"
+        "url": "https://typescript-eslint.io/rules/await-thenable/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/await-thenable",
@@ -3697,7 +4135,7 @@
             }
           ]
         },
-        "url": "https://typescript-eslint.io/rules/ban-ts-comment"
+        "url": "https://typescript-eslint.io/rules/ban-ts-comment/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/ban-ts-comment",
@@ -3708,7 +4146,7 @@
       "docs": {
         "description": "Disallow `// tslint:<rule-flag>` comments",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/ban-tslint-comment"
+        "url": "https://typescript-eslint.io/rules/ban-tslint-comment/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/ban-tslint-comment",
@@ -3719,7 +4157,7 @@
       "docs": {
         "description": "Enforce that literals on classes are exposed in a consistent style",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/class-literal-property-style"
+        "url": "https://typescript-eslint.io/rules/class-literal-property-style/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/class-literal-property-style",
@@ -3731,7 +4169,7 @@
         "description": "Enforce that class methods utilize `this`",
         "extendsBaseRule": true,
         "requiresTypeChecking": false,
-        "url": "https://typescript-eslint.io/rules/class-methods-use-this"
+        "url": "https://typescript-eslint.io/rules/class-methods-use-this/"
       },
       "name": "@typescript-eslint/class-methods-use-this",
       "plugin": "@typescript-eslint"
@@ -3741,7 +4179,7 @@
       "docs": {
         "description": "Enforce specifying generic type arguments on type annotation or constructor name of a constructor call",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/consistent-generic-constructors"
+        "url": "https://typescript-eslint.io/rules/consistent-generic-constructors/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/consistent-generic-constructors",
@@ -3752,7 +4190,7 @@
       "docs": {
         "description": "Require or disallow the `Record` type",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/consistent-indexed-object-style"
+        "url": "https://typescript-eslint.io/rules/consistent-indexed-object-style/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -3770,7 +4208,7 @@
         "description": "Require `return` statements to either always or never specify values",
         "extendsBaseRule": true,
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/consistent-return"
+        "url": "https://typescript-eslint.io/rules/consistent-return/"
       },
       "name": "@typescript-eslint/consistent-return",
       "plugin": "@typescript-eslint"
@@ -3780,7 +4218,7 @@
       "docs": {
         "description": "Enforce consistent usage of type assertions",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/consistent-type-assertions"
+        "url": "https://typescript-eslint.io/rules/consistent-type-assertions/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -3792,7 +4230,7 @@
       "docs": {
         "description": "Enforce type definitions to consistently use either `interface` or `type`",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/consistent-type-definitions"
+        "url": "https://typescript-eslint.io/rules/consistent-type-definitions/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/consistent-type-definitions",
@@ -3803,7 +4241,7 @@
       "docs": {
         "description": "Enforce consistent usage of type exports",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/consistent-type-exports"
+        "url": "https://typescript-eslint.io/rules/consistent-type-exports/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/consistent-type-exports",
@@ -3813,7 +4251,7 @@
       "type": "suggestion",
       "docs": {
         "description": "Enforce consistent usage of type imports",
-        "url": "https://typescript-eslint.io/rules/consistent-type-imports"
+        "url": "https://typescript-eslint.io/rules/consistent-type-imports/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/consistent-type-imports",
@@ -3825,7 +4263,7 @@
         "description": "Enforce default parameters to be last",
         "extendsBaseRule": true,
         "frozen": true,
-        "url": "https://typescript-eslint.io/rules/default-param-last"
+        "url": "https://typescript-eslint.io/rules/default-param-last/"
       },
       "name": "@typescript-eslint/default-param-last",
       "plugin": "@typescript-eslint"
@@ -3847,7 +4285,7 @@
         "frozen": true,
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/dot-notation"
+        "url": "https://typescript-eslint.io/rules/dot-notation/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/dot-notation",
@@ -3857,7 +4295,7 @@
       "type": "problem",
       "docs": {
         "description": "Require explicit return types on functions and class methods",
-        "url": "https://typescript-eslint.io/rules/explicit-function-return-type"
+        "url": "https://typescript-eslint.io/rules/explicit-function-return-type/"
       },
       "name": "@typescript-eslint/explicit-function-return-type",
       "plugin": "@typescript-eslint"
@@ -3866,7 +4304,7 @@
       "type": "problem",
       "docs": {
         "description": "Require explicit accessibility modifiers on class properties and methods",
-        "url": "https://typescript-eslint.io/rules/explicit-member-accessibility"
+        "url": "https://typescript-eslint.io/rules/explicit-member-accessibility/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -3877,7 +4315,7 @@
       "type": "problem",
       "docs": {
         "description": "Require explicit return and argument types on exported functions' and classes' public class methods",
-        "url": "https://typescript-eslint.io/rules/explicit-module-boundary-types"
+        "url": "https://typescript-eslint.io/rules/explicit-module-boundary-types/"
       },
       "name": "@typescript-eslint/explicit-module-boundary-types",
       "plugin": "@typescript-eslint"
@@ -3888,7 +4326,7 @@
         "description": "Require or disallow initialization in variable declarations",
         "extendsBaseRule": true,
         "frozen": true,
-        "url": "https://typescript-eslint.io/rules/init-declarations"
+        "url": "https://typescript-eslint.io/rules/init-declarations/"
       },
       "name": "@typescript-eslint/init-declarations",
       "plugin": "@typescript-eslint"
@@ -3898,7 +4336,7 @@
       "docs": {
         "description": "Enforce a maximum number of parameters in function definitions",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/max-params"
+        "url": "https://typescript-eslint.io/rules/max-params/"
       },
       "name": "@typescript-eslint/max-params",
       "plugin": "@typescript-eslint"
@@ -3908,7 +4346,7 @@
       "docs": {
         "description": "Require a consistent member declaration order",
         "frozen": true,
-        "url": "https://typescript-eslint.io/rules/member-ordering"
+        "url": "https://typescript-eslint.io/rules/member-ordering/"
       },
       "name": "@typescript-eslint/member-ordering",
       "plugin": "@typescript-eslint"
@@ -3917,9 +4355,10 @@
       "type": "suggestion",
       "docs": {
         "description": "Enforce using a particular method signature syntax",
-        "url": "https://typescript-eslint.io/rules/method-signature-style"
+        "url": "https://typescript-eslint.io/rules/method-signature-style/"
       },
       "fixable": "code",
+      "hasSuggestions": true,
       "name": "@typescript-eslint/method-signature-style",
       "plugin": "@typescript-eslint"
     },
@@ -3929,7 +4368,7 @@
         "description": "Enforce naming conventions for everything across a codebase",
         "frozen": true,
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/naming-convention"
+        "url": "https://typescript-eslint.io/rules/naming-convention/"
       },
       "name": "@typescript-eslint/naming-convention",
       "plugin": "@typescript-eslint"
@@ -3940,7 +4379,7 @@
         "description": "Disallow generic `Array` constructors",
         "extendsBaseRule": true,
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-array-constructor"
+        "url": "https://typescript-eslint.io/rules/no-array-constructor/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-array-constructor",
@@ -3952,7 +4391,7 @@
         "description": "Disallow using the `delete` operator on array values",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-array-delete"
+        "url": "https://typescript-eslint.io/rules/no-array-delete/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-array-delete",
@@ -3964,7 +4403,7 @@
         "description": "Require `.toString()` and `.toLocaleString()` to only be called on objects which provide useful information when stringified",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-base-to-string"
+        "url": "https://typescript-eslint.io/rules/no-base-to-string/"
       },
       "name": "@typescript-eslint/no-base-to-string",
       "plugin": "@typescript-eslint"
@@ -3974,7 +4413,7 @@
       "docs": {
         "description": "Disallow non-null assertion in locations that may be confusing",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/no-confusing-non-null-assertion"
+        "url": "https://typescript-eslint.io/rules/no-confusing-non-null-assertion/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-confusing-non-null-assertion",
@@ -3986,7 +4425,7 @@
         "description": "Require expressions of type void to appear in statement position",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-confusing-void-expression"
+        "url": "https://typescript-eslint.io/rules/no-confusing-void-expression/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -3999,7 +4438,7 @@
         "description": "Disallow using code marked as `@deprecated`",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-deprecated"
+        "url": "https://typescript-eslint.io/rules/no-deprecated/"
       },
       "name": "@typescript-eslint/no-deprecated",
       "plugin": "@typescript-eslint"
@@ -4009,7 +4448,7 @@
       "docs": {
         "description": "Disallow duplicate class members",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-dupe-class-members"
+        "url": "https://typescript-eslint.io/rules/no-dupe-class-members/"
       },
       "name": "@typescript-eslint/no-dupe-class-members",
       "plugin": "@typescript-eslint"
@@ -4019,7 +4458,7 @@
       "docs": {
         "description": "Disallow duplicate enum member values",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-duplicate-enum-values"
+        "url": "https://typescript-eslint.io/rules/no-duplicate-enum-values/"
       },
       "hasSuggestions": false,
       "name": "@typescript-eslint/no-duplicate-enum-values",
@@ -4031,7 +4470,7 @@
         "description": "Disallow duplicate constituents of union or intersection types",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-duplicate-type-constituents"
+        "url": "https://typescript-eslint.io/rules/no-duplicate-type-constituents/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-duplicate-type-constituents",
@@ -4042,7 +4481,7 @@
       "docs": {
         "description": "Disallow using the `delete` operator on computed key expressions",
         "recommended": "strict",
-        "url": "https://typescript-eslint.io/rules/no-dynamic-delete"
+        "url": "https://typescript-eslint.io/rules/no-dynamic-delete/"
       },
       "name": "@typescript-eslint/no-dynamic-delete",
       "plugin": "@typescript-eslint"
@@ -4058,7 +4497,7 @@
         "description": "Disallow empty functions",
         "extendsBaseRule": true,
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/no-empty-function"
+        "url": "https://typescript-eslint.io/rules/no-empty-function/"
       },
       "name": "@typescript-eslint/no-empty-function",
       "plugin": "@typescript-eslint"
@@ -4071,7 +4510,7 @@
           {
             "rule": {
               "name": "@typescript-eslint/no-empty-object-type",
-              "url": "https://typescript-eslint.io/rules/no-empty-object-type"
+              "url": "https://typescript-eslint.io/rules/no-empty-object-type/"
             }
           }
         ],
@@ -4079,7 +4518,7 @@
       },
       "docs": {
         "description": "Disallow the declaration of empty interfaces",
-        "url": "https://typescript-eslint.io/rules/no-empty-interface"
+        "url": "https://typescript-eslint.io/rules/no-empty-interface/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -4094,7 +4533,7 @@
       "docs": {
         "description": "Disallow accidentally using the \"empty object\" type",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-empty-object-type"
+        "url": "https://typescript-eslint.io/rules/no-empty-object-type/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-empty-object-type",
@@ -4105,7 +4544,7 @@
       "docs": {
         "description": "Disallow the `any` type",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-explicit-any"
+        "url": "https://typescript-eslint.io/rules/no-explicit-any/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -4117,7 +4556,7 @@
       "docs": {
         "description": "Disallow extra non-null assertions",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-extra-non-null-assertion"
+        "url": "https://typescript-eslint.io/rules/no-extra-non-null-assertion/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-extra-non-null-assertion",
@@ -4128,7 +4567,7 @@
       "docs": {
         "description": "Disallow classes used as namespaces",
         "recommended": "strict",
-        "url": "https://typescript-eslint.io/rules/no-extraneous-class"
+        "url": "https://typescript-eslint.io/rules/no-extraneous-class/"
       },
       "name": "@typescript-eslint/no-extraneous-class",
       "plugin": "@typescript-eslint"
@@ -4139,7 +4578,7 @@
         "description": "Require Promise-like statements to be handled appropriately",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-floating-promises"
+        "url": "https://typescript-eslint.io/rules/no-floating-promises/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-floating-promises",
@@ -4151,9 +4590,20 @@
         "description": "Disallow iterating over an array with a for-in loop",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-for-in-array"
+        "url": "https://typescript-eslint.io/rules/no-for-in-array/"
       },
       "name": "@typescript-eslint/no-for-in-array",
+      "plugin": "@typescript-eslint"
+    },
+    "@typescript-eslint/no-generated-empty-object-type": {
+      "type": "problem",
+      "docs": {
+        "description": "Disallow type operations that resolve to the \"empty object\" type",
+        "recommended": "strict",
+        "requiresTypeChecking": true,
+        "url": "https://typescript-eslint.io/rules/no-generated-empty-object-type/"
+      },
+      "name": "@typescript-eslint/no-generated-empty-object-type",
       "plugin": "@typescript-eslint"
     },
     "@typescript-eslint/no-implied-eval": {
@@ -4163,7 +4613,7 @@
         "extendsBaseRule": true,
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-implied-eval"
+        "url": "https://typescript-eslint.io/rules/no-implied-eval/"
       },
       "name": "@typescript-eslint/no-implied-eval",
       "plugin": "@typescript-eslint"
@@ -4172,7 +4622,7 @@
       "type": "problem",
       "docs": {
         "description": "Enforce the use of top-level import type qualifier when an import only has specifiers with inline type qualifiers",
-        "url": "https://typescript-eslint.io/rules/no-import-type-side-effects"
+        "url": "https://typescript-eslint.io/rules/no-import-type-side-effects/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-import-type-side-effects",
@@ -4183,7 +4633,7 @@
       "docs": {
         "description": "Disallow explicit type declarations for variables or parameters initialized to a number, string, or boolean",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/no-inferrable-types"
+        "url": "https://typescript-eslint.io/rules/no-inferrable-types/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-inferrable-types",
@@ -4199,7 +4649,7 @@
       "docs": {
         "description": "Disallow `this` keywords outside of classes or class-like objects",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-invalid-this"
+        "url": "https://typescript-eslint.io/rules/no-invalid-this/"
       },
       "name": "@typescript-eslint/no-invalid-this",
       "plugin": "@typescript-eslint"
@@ -4209,17 +4659,29 @@
       "docs": {
         "description": "Disallow `void` type outside of generic or return types",
         "recommended": "strict",
-        "url": "https://typescript-eslint.io/rules/no-invalid-void-type"
+        "url": "https://typescript-eslint.io/rules/no-invalid-void-type/"
       },
       "name": "@typescript-eslint/no-invalid-void-type",
       "plugin": "@typescript-eslint"
     },
     "@typescript-eslint/no-loop-func": {
       "type": "suggestion",
+      "deprecated": {
+        "deprecatedSince": "8.64.0",
+        "replacedBy": [
+          {
+            "rule": {
+              "name": "no-loop-func",
+              "url": "https://eslint.org/docs/latest/rules/no-loop-func"
+            }
+          }
+        ],
+        "url": "https://github.com/typescript-eslint/typescript-eslint/issues/12496"
+      },
       "docs": {
         "description": "Disallow function declarations that contain unsafe references inside loop statements",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-loop-func"
+        "url": "https://typescript-eslint.io/rules/no-loop-func/"
       },
       "name": "@typescript-eslint/no-loop-func",
       "plugin": "@typescript-eslint"
@@ -4241,18 +4703,30 @@
       "docs": {
         "description": "Disallow literal numbers that lose precision",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-loss-of-precision"
+        "url": "https://typescript-eslint.io/rules/no-loss-of-precision/"
       },
       "name": "@typescript-eslint/no-loss-of-precision",
       "plugin": "@typescript-eslint"
     },
     "@typescript-eslint/no-magic-numbers": {
       "type": "suggestion",
+      "defaultOptions": [
+        {
+          "detectObjects": false,
+          "enforceConst": false,
+          "ignore": [],
+          "ignoreArrayIndexes": false,
+          "ignoreEnums": false,
+          "ignoreNumericLiteralTypes": false,
+          "ignoreReadonlyClassProperties": false,
+          "ignoreTypeIndexes": false
+        }
+      ],
       "docs": {
         "description": "Disallow magic numbers",
         "extendsBaseRule": true,
         "frozen": true,
-        "url": "https://typescript-eslint.io/rules/no-magic-numbers"
+        "url": "https://typescript-eslint.io/rules/no-magic-numbers/"
       },
       "name": "@typescript-eslint/no-magic-numbers",
       "plugin": "@typescript-eslint"
@@ -4263,7 +4737,7 @@
         "description": "Disallow the `void` operator except when used to discard a value",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-meaningless-void-operator"
+        "url": "https://typescript-eslint.io/rules/no-meaningless-void-operator/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -4275,7 +4749,7 @@
       "docs": {
         "description": "Enforce valid definition of `new` and `constructor`",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-misused-new"
+        "url": "https://typescript-eslint.io/rules/no-misused-new/"
       },
       "name": "@typescript-eslint/no-misused-new",
       "plugin": "@typescript-eslint"
@@ -4286,7 +4760,7 @@
         "description": "Disallow Promises in places not designed to handle them",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-misused-promises"
+        "url": "https://typescript-eslint.io/rules/no-misused-promises/"
       },
       "name": "@typescript-eslint/no-misused-promises",
       "plugin": "@typescript-eslint"
@@ -4297,7 +4771,7 @@
         "description": "Disallow using the spread operator when it might cause unexpected behavior",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-misused-spread"
+        "url": "https://typescript-eslint.io/rules/no-misused-spread/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-misused-spread",
@@ -4309,7 +4783,7 @@
         "description": "Disallow enums from having both number and string members",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-mixed-enums"
+        "url": "https://typescript-eslint.io/rules/no-mixed-enums/"
       },
       "name": "@typescript-eslint/no-mixed-enums",
       "plugin": "@typescript-eslint"
@@ -4319,7 +4793,7 @@
       "docs": {
         "description": "Disallow TypeScript namespaces",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-namespace"
+        "url": "https://typescript-eslint.io/rules/no-namespace/"
       },
       "name": "@typescript-eslint/no-namespace",
       "plugin": "@typescript-eslint"
@@ -4329,7 +4803,7 @@
       "docs": {
         "description": "Disallow non-null assertions in the left operand of a nullish coalescing operator",
         "recommended": "strict",
-        "url": "https://typescript-eslint.io/rules/no-non-null-asserted-nullish-coalescing"
+        "url": "https://typescript-eslint.io/rules/no-non-null-asserted-nullish-coalescing/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-non-null-asserted-nullish-coalescing",
@@ -4340,7 +4814,7 @@
       "docs": {
         "description": "Disallow non-null assertions after an optional chain expression",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-non-null-asserted-optional-chain"
+        "url": "https://typescript-eslint.io/rules/no-non-null-asserted-optional-chain/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-non-null-asserted-optional-chain",
@@ -4351,7 +4825,7 @@
       "docs": {
         "description": "Disallow non-null assertions using the `!` postfix operator",
         "recommended": "strict",
-        "url": "https://typescript-eslint.io/rules/no-non-null-assertion"
+        "url": "https://typescript-eslint.io/rules/no-non-null-assertion/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-non-null-assertion",
@@ -4362,7 +4836,7 @@
       "docs": {
         "description": "Disallow variable redeclaration",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-redeclare"
+        "url": "https://typescript-eslint.io/rules/no-redeclare/"
       },
       "name": "@typescript-eslint/no-redeclare",
       "plugin": "@typescript-eslint"
@@ -4373,7 +4847,7 @@
         "description": "Disallow members of unions and intersections that do nothing or override type information",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-redundant-type-constituents"
+        "url": "https://typescript-eslint.io/rules/no-redundant-type-constituents/"
       },
       "name": "@typescript-eslint/no-redundant-type-constituents",
       "plugin": "@typescript-eslint"
@@ -4383,17 +4857,29 @@
       "docs": {
         "description": "Disallow invocation of `require()`",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-require-imports"
+        "url": "https://typescript-eslint.io/rules/no-require-imports/"
       },
       "name": "@typescript-eslint/no-require-imports",
       "plugin": "@typescript-eslint"
     },
     "@typescript-eslint/no-restricted-imports": {
       "type": "suggestion",
+      "deprecated": {
+        "deprecatedSince": "8.64.0",
+        "replacedBy": [
+          {
+            "rule": {
+              "name": "no-restricted-imports",
+              "url": "https://eslint.org/docs/latest/rules/no-restricted-imports"
+            }
+          }
+        ],
+        "url": "https://github.com/typescript-eslint/typescript-eslint/pull/12527"
+      },
       "docs": {
         "description": "Disallow specified modules when loaded by `import`",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-restricted-imports"
+        "url": "https://typescript-eslint.io/rules/no-restricted-imports/"
       },
       "name": "@typescript-eslint/no-restricted-imports",
       "plugin": "@typescript-eslint"
@@ -4402,7 +4888,7 @@
       "type": "suggestion",
       "docs": {
         "description": "Disallow certain types",
-        "url": "https://typescript-eslint.io/rules/no-restricted-types"
+        "url": "https://typescript-eslint.io/rules/no-restricted-types/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -4414,7 +4900,7 @@
       "docs": {
         "description": "Disallow variable declarations from shadowing variables declared in the outer scope",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-shadow"
+        "url": "https://typescript-eslint.io/rules/no-shadow/"
       },
       "name": "@typescript-eslint/no-shadow",
       "plugin": "@typescript-eslint"
@@ -4424,7 +4910,7 @@
       "docs": {
         "description": "Disallow aliasing `this`",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-this-alias"
+        "url": "https://typescript-eslint.io/rules/no-this-alias/"
       },
       "name": "@typescript-eslint/no-this-alias",
       "plugin": "@typescript-eslint"
@@ -4437,7 +4923,7 @@
           {
             "rule": {
               "name": "@typescript-eslint/consistent-type-definitions",
-              "url": "https://typescript-eslint.io/rules/consistent-type-definitions"
+              "url": "https://typescript-eslint.io/rules/consistent-type-definitions/"
             }
           }
         ],
@@ -4445,7 +4931,7 @@
       },
       "docs": {
         "description": "Disallow type aliases",
-        "url": "https://typescript-eslint.io/rules/no-type-alias"
+        "url": "https://typescript-eslint.io/rules/no-type-alias/"
       },
       "name": "@typescript-eslint/no-type-alias",
       "plugin": "@typescript-eslint"
@@ -4456,7 +4942,7 @@
         "description": "Disallow unnecessary equality comparisons against boolean literals",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-boolean-literal-compare"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-boolean-literal-compare/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-unnecessary-boolean-literal-compare",
@@ -4468,7 +4954,7 @@
         "description": "Disallow conditionals where the type is always truthy or always falsy",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-condition"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-condition/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-unnecessary-condition",
@@ -4478,7 +4964,7 @@
       "type": "suggestion",
       "docs": {
         "description": "Disallow unnecessary assignment of constructor property parameter",
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-parameter-property-assignment"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-parameter-property-assignment/"
       },
       "name": "@typescript-eslint/no-unnecessary-parameter-property-assignment",
       "plugin": "@typescript-eslint"
@@ -4488,7 +4974,7 @@
       "docs": {
         "description": "Disallow unnecessary namespace qualifiers",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-qualifier"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-qualifier/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-unnecessary-qualifier",
@@ -4500,7 +4986,7 @@
         "description": "Disallow unnecessary template expressions",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-template-expression"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-template-expression/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-unnecessary-template-expression",
@@ -4512,7 +4998,7 @@
         "description": "Disallow type arguments that are equal to the default",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-arguments"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-arguments/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-unnecessary-type-arguments",
@@ -4524,7 +5010,7 @@
         "description": "Disallow type assertions that do not change the type of an expression",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-assertion"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-assertion/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-unnecessary-type-assertion",
@@ -4535,7 +5021,7 @@
       "docs": {
         "description": "Disallow unnecessary constraints on generic types",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-constraint"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-constraint/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-unnecessary-type-constraint",
@@ -4547,7 +5033,7 @@
         "description": "Disallow conversion idioms when they do not change the type or value of the expression",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-conversion"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-conversion/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-unnecessary-type-conversion",
@@ -4559,7 +5045,7 @@
         "description": "Disallow type parameters that aren't used multiple times",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-parameters"
+        "url": "https://typescript-eslint.io/rules/no-unnecessary-type-parameters/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-unnecessary-type-parameters",
@@ -4571,7 +5057,7 @@
         "description": "Disallow calling a function with a value with type `any`",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-argument"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-argument/"
       },
       "name": "@typescript-eslint/no-unsafe-argument",
       "plugin": "@typescript-eslint"
@@ -4582,7 +5068,7 @@
         "description": "Disallow assigning a value with type `any` to variables and properties",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-assignment"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-assignment/"
       },
       "name": "@typescript-eslint/no-unsafe-assignment",
       "plugin": "@typescript-eslint"
@@ -4593,9 +5079,20 @@
         "description": "Disallow calling a value with type `any`",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-call"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-call/"
       },
       "name": "@typescript-eslint/no-unsafe-call",
+      "plugin": "@typescript-eslint"
+    },
+    "@typescript-eslint/no-unsafe-class-instance-assignment": {
+      "type": "problem",
+      "docs": {
+        "description": "Disallow assigning non-instance values to class instance typed locations",
+        "recommended": "strict",
+        "requiresTypeChecking": true,
+        "url": "https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment/"
+      },
+      "name": "@typescript-eslint/no-unsafe-class-instance-assignment",
       "plugin": "@typescript-eslint"
     },
     "@typescript-eslint/no-unsafe-declaration-merging": {
@@ -4604,9 +5101,20 @@
         "description": "Disallow unsafe declaration merging",
         "recommended": "recommended",
         "requiresTypeChecking": false,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-declaration-merging"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-declaration-merging/"
       },
       "name": "@typescript-eslint/no-unsafe-declaration-merging",
+      "plugin": "@typescript-eslint"
+    },
+    "@typescript-eslint/no-unsafe-enum-assignment": {
+      "type": "problem",
+      "docs": {
+        "description": "Disallow assigning non-enum values to enum typed locations",
+        "recommended": "strict",
+        "requiresTypeChecking": true,
+        "url": "https://typescript-eslint.io/rules/no-unsafe-enum-assignment/"
+      },
+      "name": "@typescript-eslint/no-unsafe-enum-assignment",
       "plugin": "@typescript-eslint"
     },
     "@typescript-eslint/no-unsafe-enum-comparison": {
@@ -4615,7 +5123,7 @@
         "description": "Disallow comparing an enum value with a non-enum value",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-enum-comparison"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-enum-comparison/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/no-unsafe-enum-comparison",
@@ -4626,7 +5134,7 @@
       "docs": {
         "description": "Disallow using the unsafe built-in Function type",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-unsafe-function-type"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-function-type/"
       },
       "name": "@typescript-eslint/no-unsafe-function-type",
       "plugin": "@typescript-eslint"
@@ -4637,7 +5145,7 @@
         "description": "Disallow member access on a value with type `any`",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-member-access"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-member-access/"
       },
       "name": "@typescript-eslint/no-unsafe-member-access",
       "plugin": "@typescript-eslint"
@@ -4648,7 +5156,7 @@
         "description": "Disallow returning a value with type `any` from a function",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-return"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-return/"
       },
       "name": "@typescript-eslint/no-unsafe-return",
       "plugin": "@typescript-eslint"
@@ -4658,7 +5166,7 @@
       "docs": {
         "description": "Disallow type assertions that narrow a type",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-type-assertion"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-type-assertion/"
       },
       "name": "@typescript-eslint/no-unsafe-type-assertion",
       "plugin": "@typescript-eslint"
@@ -4669,7 +5177,7 @@
         "description": "Require unary negation to take a number",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-unsafe-unary-minus"
+        "url": "https://typescript-eslint.io/rules/no-unsafe-unary-minus/"
       },
       "name": "@typescript-eslint/no-unsafe-unary-minus",
       "plugin": "@typescript-eslint"
@@ -4687,7 +5195,7 @@
         "description": "Disallow unused expressions",
         "extendsBaseRule": true,
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-unused-expressions"
+        "url": "https://typescript-eslint.io/rules/no-unused-expressions/"
       },
       "name": "@typescript-eslint/no-unused-expressions",
       "plugin": "@typescript-eslint"
@@ -4698,7 +5206,7 @@
         "description": "Disallow unused private class members",
         "extendsBaseRule": true,
         "requiresTypeChecking": false,
-        "url": "https://typescript-eslint.io/rules/no-unused-private-class-members"
+        "url": "https://typescript-eslint.io/rules/no-unused-private-class-members/"
       },
       "name": "@typescript-eslint/no-unused-private-class-members",
       "plugin": "@typescript-eslint"
@@ -4709,7 +5217,7 @@
         "description": "Disallow unused variables",
         "extendsBaseRule": true,
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-unused-vars"
+        "url": "https://typescript-eslint.io/rules/no-unused-vars/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -4721,7 +5229,7 @@
       "docs": {
         "description": "Disallow the use of variables before they are defined",
         "extendsBaseRule": true,
-        "url": "https://typescript-eslint.io/rules/no-use-before-define"
+        "url": "https://typescript-eslint.io/rules/no-use-before-define/"
       },
       "name": "@typescript-eslint/no-use-before-define",
       "plugin": "@typescript-eslint"
@@ -4732,7 +5240,7 @@
         "description": "Disallow unnecessary constructors",
         "extendsBaseRule": true,
         "recommended": "strict",
-        "url": "https://typescript-eslint.io/rules/no-useless-constructor"
+        "url": "https://typescript-eslint.io/rules/no-useless-constructor/"
       },
       "name": "@typescript-eslint/no-useless-constructor",
       "plugin": "@typescript-eslint"
@@ -4743,9 +5251,9 @@
         "description": "Disallow default values that will never be used",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/no-useless-default-assignment"
+        "url": "https://typescript-eslint.io/rules/no-useless-default-assignment/"
       },
-      "fixable": "code",
+      "hasSuggestions": true,
       "name": "@typescript-eslint/no-useless-default-assignment",
       "plugin": "@typescript-eslint"
     },
@@ -4753,7 +5261,7 @@
       "type": "suggestion",
       "docs": {
         "description": "Disallow empty exports that don't change anything in a module file",
-        "url": "https://typescript-eslint.io/rules/no-useless-empty-export"
+        "url": "https://typescript-eslint.io/rules/no-useless-empty-export/"
       },
       "fixable": "code",
       "hasSuggestions": false,
@@ -4768,7 +5276,7 @@
           {
             "rule": {
               "name": "@typescript-eslint/no-require-imports",
-              "url": "https://typescript-eslint.io/rules/no-require-imports"
+              "url": "https://typescript-eslint.io/rules/no-require-imports/"
             }
           }
         ],
@@ -4776,7 +5284,7 @@
       },
       "docs": {
         "description": "Disallow `require` statements except in import statements",
-        "url": "https://typescript-eslint.io/rules/no-var-requires"
+        "url": "https://typescript-eslint.io/rules/no-var-requires/"
       },
       "replacedBy": [
         "@typescript-eslint/no-require-imports"
@@ -4789,7 +5297,7 @@
       "docs": {
         "description": "Disallow using confusing built-in primitive class wrappers",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/no-wrapper-object-types"
+        "url": "https://typescript-eslint.io/rules/no-wrapper-object-types/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/no-wrapper-object-types",
@@ -4801,7 +5309,7 @@
         "description": "Enforce non-null assertions over explicit type assertions",
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/non-nullable-type-assertion-style"
+        "url": "https://typescript-eslint.io/rules/non-nullable-type-assertion-style/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/non-nullable-type-assertion-style",
@@ -4814,7 +5322,7 @@
         "extendsBaseRule": "no-throw-literal",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/only-throw-error"
+        "url": "https://typescript-eslint.io/rules/only-throw-error/"
       },
       "name": "@typescript-eslint/only-throw-error",
       "plugin": "@typescript-eslint"
@@ -4823,7 +5331,7 @@
       "type": "problem",
       "docs": {
         "description": "Require or disallow parameter properties in class constructors",
-        "url": "https://typescript-eslint.io/rules/parameter-properties"
+        "url": "https://typescript-eslint.io/rules/parameter-properties/"
       },
       "name": "@typescript-eslint/parameter-properties",
       "plugin": "@typescript-eslint"
@@ -4833,7 +5341,7 @@
       "docs": {
         "description": "Enforce the use of `as const` over literal type",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/prefer-as-const"
+        "url": "https://typescript-eslint.io/rules/prefer-as-const/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -4847,7 +5355,7 @@
         "extendsBaseRule": true,
         "frozen": true,
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-destructuring"
+        "url": "https://typescript-eslint.io/rules/prefer-destructuring/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-destructuring",
@@ -4857,7 +5365,7 @@
       "type": "suggestion",
       "docs": {
         "description": "Require each enum member value to be explicitly initialized",
-        "url": "https://typescript-eslint.io/rules/prefer-enum-initializers"
+        "url": "https://typescript-eslint.io/rules/prefer-enum-initializers/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/prefer-enum-initializers",
@@ -4869,7 +5377,7 @@
         "description": "Enforce the use of Array.prototype.find() over Array.prototype.filter() followed by [0] when looking for a single result",
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-find"
+        "url": "https://typescript-eslint.io/rules/prefer-find/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/prefer-find",
@@ -4880,7 +5388,7 @@
       "docs": {
         "description": "Enforce the use of `for-of` loop over the standard `for` loop where possible",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/prefer-for-of"
+        "url": "https://typescript-eslint.io/rules/prefer-for-of/"
       },
       "name": "@typescript-eslint/prefer-for-of",
       "plugin": "@typescript-eslint"
@@ -4890,7 +5398,7 @@
       "docs": {
         "description": "Enforce using function types instead of interfaces with call signatures",
         "recommended": "stylistic",
-        "url": "https://typescript-eslint.io/rules/prefer-function-type"
+        "url": "https://typescript-eslint.io/rules/prefer-function-type/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-function-type",
@@ -4902,7 +5410,7 @@
         "description": "Enforce `includes` method over `indexOf` method",
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-includes"
+        "url": "https://typescript-eslint.io/rules/prefer-includes/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-includes",
@@ -4914,7 +5422,7 @@
         "description": "Require all enum members to be literal values",
         "recommended": "strict",
         "requiresTypeChecking": false,
-        "url": "https://typescript-eslint.io/rules/prefer-literal-enum-member"
+        "url": "https://typescript-eslint.io/rules/prefer-literal-enum-member/"
       },
       "name": "@typescript-eslint/prefer-literal-enum-member",
       "plugin": "@typescript-eslint"
@@ -4924,7 +5432,7 @@
       "docs": {
         "description": "Require using `namespace` keyword over `module` keyword to declare custom TypeScript modules",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/prefer-namespace-keyword"
+        "url": "https://typescript-eslint.io/rules/prefer-namespace-keyword/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-namespace-keyword",
@@ -4936,7 +5444,7 @@
         "description": "Enforce using the nullish coalescing operator instead of logical assignments or chaining",
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-nullish-coalescing"
+        "url": "https://typescript-eslint.io/rules/prefer-nullish-coalescing/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/prefer-nullish-coalescing",
@@ -4948,7 +5456,7 @@
         "description": "Enforce using concise optional chain expressions instead of chained logical ands, negated logical ors, or empty objects",
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-optional-chain"
+        "url": "https://typescript-eslint.io/rules/prefer-optional-chain/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -4962,7 +5470,7 @@
         "extendsBaseRule": true,
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-promise-reject-errors"
+        "url": "https://typescript-eslint.io/rules/prefer-promise-reject-errors/"
       },
       "name": "@typescript-eslint/prefer-promise-reject-errors",
       "plugin": "@typescript-eslint"
@@ -4972,7 +5480,7 @@
       "docs": {
         "description": "Require private members to be marked as `readonly` if they're never modified outside of the constructor",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-readonly"
+        "url": "https://typescript-eslint.io/rules/prefer-readonly/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-readonly",
@@ -4983,7 +5491,7 @@
       "docs": {
         "description": "Require function parameters to be typed as `readonly` to prevent accidental mutation of inputs",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-readonly-parameter-types"
+        "url": "https://typescript-eslint.io/rules/prefer-readonly-parameter-types/"
       },
       "name": "@typescript-eslint/prefer-readonly-parameter-types",
       "plugin": "@typescript-eslint"
@@ -4994,7 +5502,7 @@
         "description": "Enforce using type parameter when calling `Array#reduce` instead of using a type assertion",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-reduce-type-parameter"
+        "url": "https://typescript-eslint.io/rules/prefer-reduce-type-parameter/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-reduce-type-parameter",
@@ -5006,7 +5514,7 @@
         "description": "Enforce `RegExp#exec` over `String#match` if no global flag is provided",
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-regexp-exec"
+        "url": "https://typescript-eslint.io/rules/prefer-regexp-exec/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-regexp-exec",
@@ -5018,7 +5526,7 @@
         "description": "Enforce that `this` is used when only `this` type is returned",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-return-this-type"
+        "url": "https://typescript-eslint.io/rules/prefer-return-this-type/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-return-this-type",
@@ -5030,7 +5538,7 @@
         "description": "Enforce using `String#startsWith` and `String#endsWith` over other equivalent methods of checking substrings",
         "recommended": "stylistic",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/prefer-string-starts-ends-with"
+        "url": "https://typescript-eslint.io/rules/prefer-string-starts-ends-with/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/prefer-string-starts-ends-with",
@@ -5044,7 +5552,7 @@
           {
             "rule": {
               "name": "@typescript-eslint/ban-ts-comment",
-              "url": "https://typescript-eslint.io/rules/ban-ts-comment"
+              "url": "https://typescript-eslint.io/rules/ban-ts-comment/"
             }
           }
         ],
@@ -5052,7 +5560,7 @@
       },
       "docs": {
         "description": "Enforce using `@ts-expect-error` over `@ts-ignore`",
-        "url": "https://typescript-eslint.io/rules/prefer-ts-expect-error"
+        "url": "https://typescript-eslint.io/rules/prefer-ts-expect-error/"
       },
       "fixable": "code",
       "replacedBy": [
@@ -5066,7 +5574,7 @@
       "docs": {
         "description": "Require any function or method that returns a Promise to be marked async",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/promise-function-async"
+        "url": "https://typescript-eslint.io/rules/promise-function-async/"
       },
       "fixable": "code",
       "name": "@typescript-eslint/promise-function-async",
@@ -5078,7 +5586,7 @@
         "description": "Enforce that `get()` types should be assignable to their equivalent `set()` type",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/related-getter-setter-pairs"
+        "url": "https://typescript-eslint.io/rules/related-getter-setter-pairs/"
       },
       "name": "@typescript-eslint/related-getter-setter-pairs",
       "plugin": "@typescript-eslint"
@@ -5088,7 +5596,7 @@
       "docs": {
         "description": "Require `Array#sort` and `Array#toSorted` calls to always provide a `compareFunction`",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/require-array-sort-compare"
+        "url": "https://typescript-eslint.io/rules/require-array-sort-compare/"
       },
       "name": "@typescript-eslint/require-array-sort-compare",
       "plugin": "@typescript-eslint"
@@ -5100,7 +5608,7 @@
         "extendsBaseRule": true,
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/require-await"
+        "url": "https://typescript-eslint.io/rules/require-await/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/require-await",
@@ -5123,7 +5631,7 @@
           ]
         },
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/restrict-plus-operands"
+        "url": "https://typescript-eslint.io/rules/restrict-plus-operands/"
       },
       "name": "@typescript-eslint/restrict-plus-operands",
       "plugin": "@typescript-eslint"
@@ -5146,7 +5654,7 @@
           ]
         },
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/restrict-template-expressions"
+        "url": "https://typescript-eslint.io/rules/restrict-template-expressions/"
       },
       "name": "@typescript-eslint/restrict-template-expressions",
       "plugin": "@typescript-eslint"
@@ -5161,7 +5669,7 @@
           ]
         },
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/return-await"
+        "url": "https://typescript-eslint.io/rules/return-await/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -5198,7 +5706,7 @@
       },
       "docs": {
         "description": "Enforce constituents of a type union/intersection to be sorted alphabetically",
-        "url": "https://typescript-eslint.io/rules/sort-type-constituents"
+        "url": "https://typescript-eslint.io/rules/sort-type-constituents/"
       },
       "fixable": "code",
       "hasSuggestions": true,
@@ -5214,7 +5722,7 @@
       "docs": {
         "description": "Disallow certain types in boolean expressions",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/strict-boolean-expressions"
+        "url": "https://typescript-eslint.io/rules/strict-boolean-expressions/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/strict-boolean-expressions",
@@ -5225,8 +5733,9 @@
       "docs": {
         "description": "Disallow passing a value-returning function in a position accepting a void function",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/strict-void-return"
+        "url": "https://typescript-eslint.io/rules/strict-void-return/"
       },
+      "hasSuggestions": true,
       "name": "@typescript-eslint/strict-void-return",
       "plugin": "@typescript-eslint"
     },
@@ -5235,7 +5744,7 @@
       "docs": {
         "description": "Require switch-case statements to be exhaustive",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/switch-exhaustiveness-check"
+        "url": "https://typescript-eslint.io/rules/switch-exhaustiveness-check/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/switch-exhaustiveness-check",
@@ -5246,7 +5755,7 @@
       "docs": {
         "description": "Disallow certain triple slash directives in favor of ES6-style import declarations",
         "recommended": "recommended",
-        "url": "https://typescript-eslint.io/rules/triple-slash-reference"
+        "url": "https://typescript-eslint.io/rules/triple-slash-reference/"
       },
       "name": "@typescript-eslint/triple-slash-reference",
       "plugin": "@typescript-eslint"
@@ -5259,7 +5768,7 @@
       },
       "docs": {
         "description": "Require type annotations in certain places",
-        "url": "https://typescript-eslint.io/rules/typedef"
+        "url": "https://typescript-eslint.io/rules/typedef/"
       },
       "name": "@typescript-eslint/typedef",
       "plugin": "@typescript-eslint"
@@ -5270,7 +5779,7 @@
         "description": "Enforce unbound methods are called with their expected scope",
         "recommended": "recommended",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/unbound-method"
+        "url": "https://typescript-eslint.io/rules/unbound-method/"
       },
       "name": "@typescript-eslint/unbound-method",
       "plugin": "@typescript-eslint"
@@ -5280,7 +5789,7 @@
       "docs": {
         "description": "Disallow two overloads that could be unified into one with a union or an optional/rest parameter",
         "recommended": "strict",
-        "url": "https://typescript-eslint.io/rules/unified-signatures"
+        "url": "https://typescript-eslint.io/rules/unified-signatures/"
       },
       "name": "@typescript-eslint/unified-signatures",
       "plugin": "@typescript-eslint"
@@ -5291,11 +5800,20 @@
         "description": "Enforce typing arguments in Promise rejection callbacks as `unknown`",
         "recommended": "strict",
         "requiresTypeChecking": true,
-        "url": "https://typescript-eslint.io/rules/use-unknown-in-catch-callback-variable"
+        "url": "https://typescript-eslint.io/rules/use-unknown-in-catch-callback-variable/"
       },
       "hasSuggestions": true,
       "name": "@typescript-eslint/use-unknown-in-catch-callback-variable",
       "plugin": "@typescript-eslint"
+    },
+    "prettier/prettier": {
+      "docs": {
+        "url": "https://github.com/prettier/eslint-plugin-prettier#options"
+      },
+      "type": "layout",
+      "fixable": "code",
+      "name": "prettier/prettier",
+      "plugin": "prettier"
     },
     "import/no-unresolved": {
       "type": "problem",
@@ -6183,6 +6701,24 @@
       ]
     },
     {
+      "filepath": "architecture.cjs",
+      "globs": [
+        "**/*.cjs"
+      ],
+      "configs": [
+        3
+      ]
+    },
+    {
+      "filepath": "architecture.mjs",
+      "globs": [
+        "**/*.mjs"
+      ],
+      "configs": [
+        2
+      ]
+    },
+    {
       "filepath": "deploy.js",
       "globs": [
         "**/*.js"
@@ -6208,10 +6744,157 @@
       "configs": [
         2
       ]
+    },
+    {
+      "filepath": "test/config-architecture.test.mjs",
+      "globs": [
+        "**/*.mjs"
+      ],
+      "configs": [
+        2
+      ]
+    },
+    {
+      "filepath": "test/config-rules.test.mjs",
+      "globs": [
+        "**/*.mjs"
+      ],
+      "configs": [
+        2
+      ]
+    },
+    {
+      "filepath": "test/config-smoke.test.mjs",
+      "globs": [
+        "**/*.mjs"
+      ],
+      "configs": [
+        2
+      ]
+    },
+    {
+      "filepath": "test/fixtures/flat/eslint.config.mjs",
+      "globs": [
+        "**/*.mjs"
+      ],
+      "configs": [
+        2
+      ]
+    },
+    {
+      "filepath": "test/fixtures/flat/index.ts",
+      "globs": [
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}"
+      ],
+      "configs": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "filepath": "test/fixtures/flat/src/api/restricted-dependency.ts",
+      "globs": [
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}"
+      ],
+      "configs": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "filepath": "test/fixtures/flat/src/platform/platform.ts",
+      "globs": [
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}"
+      ],
+      "configs": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "filepath": "test/fixtures/legacy/.eslintrc.cjs",
+      "globs": [
+        "**/*.cjs"
+      ],
+      "configs": [
+        3
+      ]
+    },
+    {
+      "filepath": "test/fixtures/legacy/index.ts",
+      "globs": [
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}"
+      ],
+      "configs": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "filepath": "test/fixtures/legacy/src/api/restricted-dependency.ts",
+      "globs": [
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}"
+      ],
+      "configs": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "filepath": "test/fixtures/legacy/src/platform/platform.ts",
+      "globs": [
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}",
+        "**/*.{ts,tsx}"
+      ],
+      "configs": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
     }
   ],
   "meta": {
-    "lastUpdate": 1776501948114,
+    "lastUpdate": 1797457136557,
     "basePath": "",
     "configPath": ""
   }
