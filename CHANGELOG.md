@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17 — Architecture presets, TypeScript compatibility, and reusable CI
+
 Changes merged in [PR #1](https://github.com/AlexeyGara/ag-eslint-ts/pull/1) on 2026-12-16.
 
 ### Added
