@@ -128,11 +128,16 @@ public-hoist-pattern[]=*prettier*
 
 ### TypeScript Setup
 
-Extend your `tsconfig.json`:
+> [!WARNING]
+> For TypeScript 5+, extend `@alexey-gara/ag-eslint-ts/tsconfig.v5.json`, not `tsconfig.json`. The legacy config retains `importsNotUsedAsValues` for TypeScript 4.9; TypeScript 5.5+ ignores that option.
+>
+> After support for TypeScript 4.9 is dropped, rename `tsconfig.v5.json` to `tsconfig.json` and remove the legacy config.
+
+For TypeScript 5+:
 
 ```json
 {
-  "extends": "@alexey-gara/ag-eslint-ts/tsconfig.json",
+  "extends": "@alexey-gara/ag-eslint-ts/tsconfig.v5.json",
   "compilerOptions": {
     // your project's TypeScript compiler options
   },
@@ -144,6 +149,8 @@ Extend your `tsconfig.json`:
   ]
 }
 ```
+
+For TypeScript 4.9, use `@alexey-gara/ag-eslint-ts/tsconfig.json` in the `extends` field instead.
 
 ---
 
@@ -230,7 +237,7 @@ npx eslint --print-config index.ts
 
 ## TypeScript Configuration Overview
 
-This package provides a base `tsconfig.json` with strict and modern TypeScript setup.
+This package provides strict shared compiler options and version-specific TypeScript presets.
 
 ### Target & Environment
 

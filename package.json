@@ -13,7 +13,8 @@
       "import": "./architecture.mjs",
       "require": "./architecture.cjs"
     },
-    "./tsconfig.json": "./tsconfig.json"
+    "./tsconfig.json": "./tsconfig.json",
+    "./tsconfig.v5.json": "./tsconfig.v5.json"
   },
   "files": [
     ".eslint-rules.json",
@@ -22,7 +23,9 @@
     "architecture.mjs",
     "index.cjs",
     "index.mjs",
-    "tsconfig.json"
+    "tsconfig.json",
+    "tsconfig.base.json",
+    "tsconfig.v5.json"
   ],
   "type": "module",
   "scripts": {

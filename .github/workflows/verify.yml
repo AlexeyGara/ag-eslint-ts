@@ -19,18 +19,22 @@ jobs:
             eslint-version: 8.57.1
             typescript-version: 4.9.5
             config: legacy
+            tsconfig_file: tsconfig.json
           - node-version: 22
             eslint-version: 8.57.1
             typescript-version: 5.9
             config: legacy
+            tsconfig_file: tsconfig.v5.json
           - node-version: 24
             eslint-version: 9
             typescript-version: 4.9.5
             config: flat
+            tsconfig_file: tsconfig.json
           - node-version: 24
             eslint-version: 9
             typescript-version: 5.9
             config: flat
+            tsconfig_file: tsconfig.v5.json
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -38,6 +42,23 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Install compatibility matrix
         run: npm install --no-save --package-lock=false "eslint@${{ matrix.eslint-version }}" "typescript@${{ matrix.typescript-version }}" "prettier@^3.5.3"
+      - name: Configure TypeScript consumer fixtures
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            for (const configType of ["flat", "legacy"]) {
+              const fixturePath = "test/fixtures/" + configType + "/tsconfig.json";
+              const tsconfig = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+              tsconfig.extends = "../../../" + process.env.TS_CONFIG_FILE;
+              fs.writeFileSync(fixturePath, JSON.stringify(tsconfig, null, 2) + "\n");
+            }
+          '
+        env:
+          TS_CONFIG_FILE: ${{ matrix.tsconfig_file }}
+      - name: Validate selected TypeScript config
+        run: npx tsc --showConfig --project "$TS_CONFIG_FILE" > /dev/null
+        env:
+          TS_CONFIG_FILE: ${{ matrix.tsconfig_file }}
       - name: Lint a consumer fixture
         run: npm test
         env:
