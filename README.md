@@ -23,7 +23,7 @@
 - ✅ Preconfigured **ESLint** rules
 - ✅ Ready-to-use **TypeScript** setup
 - ✅ Integrated **Prettier**
-- ✅ Supports **Flat Config (ESLint v9+)**
+- ✅ Supports **Flat Config (ESLint v9)**
 - ✅ Backward compatibility with **ESLint v8**
 - ✅ Works with `pnpm` monorepos
 
@@ -34,13 +34,13 @@
 ## Installation
 
 > [!TIP]
-> Recommended for **ESLint v9+ (Flat Config)** and **TypeScript v5+**:
+> Recommended for **ESLint v9 (Flat Config)** and **TypeScript v5.x**:
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint typescript prettier
+pnpm add -D @alexey-gara/ag-eslint-ts eslint 'typescript@^5' prettier
 ```
 
-For older IDEs that do **not support ESLint v9+ (Flat Config)** and/or **TypeScript v5+**  
+For older IDEs that do **not support ESLint v9 (Flat Config)** and/or **TypeScript 5.x**
 _(e.g., IDEA 2022.2 and earlier)_:
 
 ```bash
@@ -53,9 +53,9 @@ pnpm add -D @alexey-gara/ag-eslint-ts eslint@8.57.1 typescript@4.9.5 prettier@3.
 
 ### ESLint Setup
 
-#### Modern (Flat Config, ESLint v9+)
+#### Modern (Flat Config, ESLint v9)
 
-Create `eslint.config.mjs` in the root of your project (next to `project.json`):
+Create `eslint.config.mjs` in the root of your project (next to `package.json`):
 
 ```js
 import agConfig from '@alexey-gara/ag-eslint-ts';
@@ -67,6 +67,20 @@ export default [
       // your custom rules here
     }
   }
+];
+```
+
+The Pixi and `src`-layer restrictions are included in the standard `agConfig`. IntelliJ IDEA receives them through the project ESLint configuration; it does not load `architecture-rules.json` directly.
+
+If you use a different flat config, add the architecture preset to that config:
+
+```js
+import otherConfig from './eslint-base.mjs';
+import agArchitecture from '@alexey-gara/ag-eslint-ts/architecture';
+
+export default [
+  ...otherConfig,
+  agArchitecture,
 ];
 ```
 
@@ -93,6 +107,8 @@ module.exports = {
 };
 ```
 
+The standard legacy config includes architecture restrictions by default. If you use a different legacy config, add `@alexey-gara/ag-eslint-ts/architecture` to its `extends` list.
+
 ---
 
 ### pnpm Compatibility
@@ -112,11 +128,16 @@ public-hoist-pattern[]=*prettier*
 
 ### TypeScript Setup
 
-Extend your `tsconfig.json`:
+> [!WARNING]
+> For TypeScript 5+, extend `@alexey-gara/ag-eslint-ts/tsconfig.v5.json`, not `tsconfig.json`. The legacy config retains `importsNotUsedAsValues` for TypeScript 4.9; TypeScript 5.5+ ignores that option.
+>
+> After support for TypeScript 4.9 is dropped, rename `tsconfig.v5.json` to `tsconfig.json` and remove the legacy config.
+
+For TypeScript 5+:
 
 ```json
 {
-  "extends": "@alexey-gara/ag-eslint-ts/tsconfig.json",
+  "extends": "@alexey-gara/ag-eslint-ts/tsconfig.v5.json",
   "compilerOptions": {
     // your project's TypeScript compiler options
   },
@@ -129,6 +150,8 @@ Extend your `tsconfig.json`:
 }
 ```
 
+For TypeScript 4.9, use `@alexey-gara/ag-eslint-ts/tsconfig.json` in the `extends` field instead.
+
 ---
 
 ## Example
@@ -136,7 +159,7 @@ Extend your `tsconfig.json`:
 Minimal project setup:
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint typescript prettier
+pnpm add -D @alexey-gara/ag-eslint-ts eslint 'typescript@^5' prettier
 ```
 
 `eslint.config.mjs`:
@@ -200,8 +223,9 @@ This configuration extends multiple rule sets and plugins and is based on:
 - `typescript-eslint` recommended rules
 - `eslint-plugin-import`
 - `@stylistic/eslint-plugin-ts`
-+ full list of rules are here [.eslint-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/.eslint-rules.json)
-+ inspect all rules - [https://alexeygara.github.io/ag-eslint-ts/rules](https://alexeygara.github.io/ag-eslint-ts/rules)
+- Base rules: [.eslint-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/.eslint-rules.json)
+- Architecture restrictions: [architecture-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/architecture-rules.json)
+- Inspect all rules: [configuration site](https://alexeygara.github.io/ag-eslint-ts/rules)
 
 To see the full resolved list of rules used in your project, run:
 
@@ -213,7 +237,7 @@ npx eslint --print-config index.ts
 
 ## TypeScript Configuration Overview
 
-This package provides a base `tsconfig.json` with strict and modern TypeScript setup.
+This package provides strict shared compiler options and version-specific TypeScript presets.
 
 ### Target & Environment
 

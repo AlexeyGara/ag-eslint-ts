@@ -1,0 +1,8 @@
+{
+  // TypeScript 5+ config with explicit import and export syntax.
+  // When the minimum supported TypeScript version is 5+, rename this file to tsconfig.json and remove the legacy config.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "verbatimModuleSyntax": true
+  }
+}

@@ -1,21 +1,33 @@
 name: Publish to NPM
 on:
   release:
-    types: [created]
+    types: [published]
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  verify:
+    uses: ./.github/workflows/verify.yml
+    permissions:
+      contents: read
+
+  publish:
+    needs: verify
     permissions:
       contents: read
       id-token: write
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '18'
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
-      #- run: npm install --no-package-lock
-      #- run: npm publish --access public --provenance=false --ignore-scripts
+      - name: Verify release tag matches package version
+        run: |
+          node -e '
+            const version = require("./package.json").version;
+            const tagVersion = process.env.GITHUB_REF_NAME.match(/^v?(.+)$/)?.[1];
+            if (tagVersion !== version) process.exit(1);
+          '
       - run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
