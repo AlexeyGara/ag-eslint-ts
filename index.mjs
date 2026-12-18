@@ -1,15 +1,21 @@
 import esLintTS from "typescript-eslint";
 import stylisticTs from '@stylistic/eslint-plugin-ts';
 import importPlugin from 'eslint-plugin-import';
+import prettierRecommended from 'eslint-plugin-prettier/recommended';
 
 import { createRequire } from 'module';
-const rules = createRequire(import.meta.url)('./.eslint-rules.json');
+const loadRules = createRequire(import.meta.url);
+const rules = {
+	...loadRules('./.eslint-rules.json'),
+	...loadRules('./architecture-rules.json'),
+};
 
 export default esLintTS.config(
 	{
 		name: "ag-eslint config",
 		extends: [
 			...esLintTS.configs.recommended,
+			prettierRecommended,
 		],
 		files: [
 			"**/*.{ts,tsx}"
@@ -27,7 +33,6 @@ export default esLintTS.config(
 			sourceType: "module",
 			parserOptions: {
 				projectService: true,
-				tsconfigRootDir: import.meta.dirname,
 			},
 		},
 		plugins: {
