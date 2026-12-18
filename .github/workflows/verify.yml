@@ -1,0 +1,30 @@
+name: Verify
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_call:
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install compatibility dependencies
+        run: npm install --no-save --package-lock=false "eslint@8.57.1" "typescript@4.9.5" "prettier@^3.5.3"
+      - name: Validate TypeScript config
+        run: |
+          touch __verify_config__.ts
+          trap 'rm -f __verify_config__.ts' EXIT
+          npx tsc --noEmit --project tsconfig.json
+      - name: Resolve ESLint config
+        run: npx eslint --no-eslintrc --config index.cjs --print-config index.mjs > /dev/null
+      - name: Check published package contents
+        run: npm pack --dry-run
