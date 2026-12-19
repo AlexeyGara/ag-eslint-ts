@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-19 — Additional ESLint warnings, TypeScript lint tests, and branch-aware CI
+
+### Added
+- Add four warning-level ESLint rules: `no-extend-native`, `no-undef-init`, `no-undefined`, and `no-extra-parens` ([PR #7](https://github.com/AlexeyGara/ag-eslint-ts/pull/7)).
+- Add behavior tests for every compiler option in the `Linting` section of `tsconfig.base.json`, including `importsNotUsedAsValues` and `verbatimModuleSyntax` ([PR #4](https://github.com/AlexeyGara/ag-eslint-ts/pull/4)).
+
+### Changed
+- Run verification for pull requests targeting `develop` or `main`, and for pushes to either branch.
+- Publish only on published releases and require the release commit to be reachable from `main` ([PR #8](https://github.com/AlexeyGara/ag-eslint-ts/pull/8)).
+
+
 ## [1.1.0] - 2026-12-17 — Architecture presets, TypeScript compatibility, and reusable CI
 
 Changes merged in [PR #1](https://github.com/AlexeyGara/ag-eslint-ts/pull/1) on 2026-12-16.

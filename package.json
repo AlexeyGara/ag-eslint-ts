@@ -1,6 +1,6 @@
 {
   "name": "@alexey-gara/ag-eslint-ts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Shared opinionated ESLint and TypeScript config with strict rules, clean style, and a great developer experience.",
   "main": "./index.cjs",
   "module": "./index.mjs",
@@ -33,7 +33,7 @@
     "inspect-eslint:build": "npx @eslint/config-inspector build --config index.mjs",
     "serve": "serve ./.eslint-config-inspector",
     "deploy": "node deploy.js",
-    "test": "node --test test/config-smoke.test.mjs test/config-rules.test.mjs test/config-architecture.test.mjs"
+    "test": "node --test test/config-smoke.test.mjs test/config-rules.test.mjs test/config-architecture.test.mjs test/config-tsconfig.test.mjs"
   },
   "repository": "https://github.com/AlexeyGara/ag-eslint-ts",
   "homepage": "https://github.com/AlexeyGara/ag-eslint-ts#readme",

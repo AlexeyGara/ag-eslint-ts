@@ -73,6 +73,14 @@ const ruleCases = [
 		ruleId: '@typescript-eslint/no-floating-promises',
 		code: 'Promise.resolve(42);',
 	},
+	{ name: 'native prototype extension', ruleId: 'no-extend-native', code: 'String.prototype.customMethod = function () {};' },
+	{ name: 'undefined initializer', ruleId: 'no-undef-init', code: 'let initializedValue = undefined;' },
+	{ name: 'undefined global', ruleId: 'no-undefined', code: 'const explicitUndefined = undefined;' },
+	{
+		name: 'unnecessary parentheses',
+		ruleId: 'no-extra-parens',
+		code: 'const unnecessaryParens = (42);',
+	},
 ];
 
 test(`covers every non-architecture rule in ${configType}`, () => {
