@@ -1,0 +1,59 @@
+name: Deploy ESLint rules to GitHub Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name || 'main' }}
+          fetch-depth: 0
+      - name: Verify release commit is on main
+        if: github.event_name == 'release'
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::Release commit must be reachable from main"
+            exit 1
+          fi
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build ESLint rules page
+        run: pnpm run inspect-eslint:build --base /ag-eslint-ts/
+      - name: Prepare the static site for GitHub Pages
+        run: |
+          touch .eslint-config-inspector/.nojekyll
+          mkdir -p .eslint-config-inspector/rules
+          cp .eslint-config-inspector/index.html .eslint-config-inspector/rules/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .eslint-config-inspector
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
