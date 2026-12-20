@@ -66,3 +66,13 @@ jobs:
           TEST_CONFIG: ${{ matrix.config }}
       - name: Check published package contents
         run: npm pack --dry-run
+
+  build-inspector:
+    name: Build ESLint Config Inspector
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/build-config-inspector
