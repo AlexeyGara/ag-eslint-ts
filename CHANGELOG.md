@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-20 — Restore reproducible GitHub Pages builds
+
+### Fixed
+
+- Restore the complete pnpm lockfile so GitHub Actions can install dependencies and publish the ESLint rules page from the release tag.
+
 ## [1.2.1] - 2026-12-20 — Automatic ESLint rules page deployment
 
 ### Changed
