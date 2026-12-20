@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-20 — Automatic ESLint rules page deployment
+
+### Changed
+
+- Rebuild and publish the ESLint Config Inspector on GitHub Pages after every published GitHub release ([PR #11](https://github.com/AlexeyGara/ag-eslint-ts/pull/11)).
+
+### Fixed
+
+- Build the site under the repository's base URL and include a static entry point for direct visits to the rules page.
+
 ## [1.2.0] - 2026-12-19 — Additional ESLint warnings, TypeScript lint tests, and branch-aware CI
 
 ### Added
