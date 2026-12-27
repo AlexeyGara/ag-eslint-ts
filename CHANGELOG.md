@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-27 — ESLint 9 peer compatibility
+
+### Fixed
+
+- Update `@stylistic/eslint-plugin-ts` to `^3.1.0` so ESLint 9 consumers can install with strict peer checks while ESLint 8 legacy configs remain supported.
+
+### CI
+
+- Build the ESLint Config Inspector on pull requests using the same action as GitHub Pages ([PR #18](https://github.com/AlexeyGara/ag-eslint-ts/pull/18)).
+- Enforce strict peer checks across the ESLint and TypeScript matrix and when installing dependencies for the Config Inspector.
+
 ## [1.2.2] - 2026-12-20 — Restore reproducible GitHub Pages builds
 
 ### Fixed

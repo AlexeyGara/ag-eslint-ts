@@ -1,6 +1,6 @@
 {
   "name": "@alexey-gara/ag-eslint-ts",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Shared opinionated ESLint and TypeScript config with strict rules, clean style, and a great developer experience.",
   "main": "./index.cjs",
   "module": "./index.mjs",
@@ -67,7 +67,7 @@
   },
   "dependencies": {
     "@eslint/js": "^9.21.0",
-    "@stylistic/eslint-plugin-ts": "^1.8.1",
+    "@stylistic/eslint-plugin-ts": "^3.1.0",
     "eslint-config-prettier": "^10.1.2",
     "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-import": "^2.32.0",

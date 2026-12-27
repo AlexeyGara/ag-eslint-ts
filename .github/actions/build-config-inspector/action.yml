@@ -1,3 +1,5 @@
+# Install the locked dependencies and build the rules site with pnpm.
+# Used by pull request checks and GitHub Pages deployments.
 name: Build ESLint Config Inspector
 description: Install dependencies from the pnpm lockfile and build the static rules site.
 
@@ -11,7 +13,7 @@ runs:
         cache: pnpm
     - name: Install dependencies from lockfile
       shell: bash
-      run: pnpm install --frozen-lockfile
+      run: pnpm install --frozen-lockfile --strict-peer-dependencies
     - name: Build ESLint rules page
       shell: bash
       run: pnpm run inspect-eslint:build --base /ag-eslint-ts/
