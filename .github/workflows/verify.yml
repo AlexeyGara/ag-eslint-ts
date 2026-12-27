@@ -1,3 +1,5 @@
+# Test the supported ESLint and TypeScript pairs with strict peer resolution.
+# Runs on PRs and branch pushes, and before publishing a release.
 name: Verify
 
 on:
@@ -42,7 +44,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install compatibility matrix
-        run: npm install --no-save --package-lock=false "eslint@${{ matrix.eslint-version }}" "typescript@${{ matrix.typescript-version }}" "prettier@^3.5.3"
+        run: npm install --strict-peer-deps --no-save --package-lock=false "eslint@${{ matrix.eslint-version }}" "typescript@${{ matrix.typescript-version }}" "prettier@^3.5.3"
       - name: Configure TypeScript consumer fixtures
         run: |
           node -e '
@@ -66,3 +68,13 @@ jobs:
           TEST_CONFIG: ${{ matrix.config }}
       - name: Check published package contents
         run: npm pack --dry-run
+
+  build-inspector:
+    name: Build ESLint Config Inspector
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/build-config-inspector
