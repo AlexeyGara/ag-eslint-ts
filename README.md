@@ -37,7 +37,7 @@
 > Recommended for **ESLint v9 (Flat Config)** and **TypeScript v5.x**:
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint 'typescript@^5' prettier
+pnpm add -D @alexey-gara/ag-eslint-ts eslint@9 'typescript@^5' prettier
 ```
 
 For older IDEs that do **not support ESLint v9 (Flat Config)** and/or **TypeScript 5.x**
@@ -159,7 +159,7 @@ For TypeScript 4.9, use `@alexey-gara/ag-eslint-ts/tsconfig.json` in the `extend
 Minimal project setup:
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint 'typescript@^5' prettier
+pnpm add -D @alexey-gara/ag-eslint-ts eslint@9 'typescript@^5' prettier
 ```
 
 `eslint.config.mjs`:
