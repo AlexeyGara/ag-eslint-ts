@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Add `ag/typescript-file-name` to the shared Flat Config to check entity filenames and kebab-case non-entity modules, including direct default arrow exports. Add regression tests for invalid and valid filenames. The legacy preset remains unchanged.
+
 ## [1.2.3] - 2026-12-27 — ESLint 9 peer compatibility
 
 ### Fixed

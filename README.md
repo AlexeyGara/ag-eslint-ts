@@ -70,6 +70,40 @@ export default [
 ];
 ```
 
+#### TypeScript file naming
+
+The standard Flat Config includes `ag/typescript-file-name` for `.ts` implementation files.
+
+- Class files must contain one PascalCase class and match its name.
+- Enum and top-level `as const` object files must contain one primary declaration and match its name. Companion types and derived ordering arrays may remain alongside it.
+- Non-entity modules (including type-only modules and direct `export default` arrow functions) use kebab-case. Utility test filenames may end in `.test.ts`.
+
+| File contents | ✅ Correct filename | ❌ Incorrect filename |
+| --- | --- | --- |
+| `export class GameLoop {}` | `GameLoop.ts` | `game-loop.ts` |
+| `export default (): number => 42;` | `format-time.ts` | `FormatTime.ts` |
+
+Declaration (`.d.ts`) and TSX files are excluded. This custom rule is available in Flat Config only. The ESLint v8 legacy preset is unchanged.
+
+**Disable the rule**
+
+To opt out of the filename convention, override the rule in the final Flat Config entry:
+
+```js
+import agConfig from '@alexey-gara/ag-eslint-ts';
+
+export default [
+  ...agConfig,
+  {
+    rules: {
+      'ag/typescript-file-name': 'off',
+    },
+  },
+];
+```
+
+#### Architecture restrictions
+
 The Pixi and `src`-layer restrictions are included in the standard `agConfig`. IntelliJ IDEA receives them through the project ESLint configuration; it does not load `architecture-rules.json` directly.
 
 If you use a different flat config, add the architecture preset to that config:
