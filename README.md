@@ -7,9 +7,6 @@ Use Prettier by default or run AG-style from the command line on JavaScript and 
   <a href="https://www.npmjs.com/package/@alexey-gara/ag-eslint-ts">
     <img src="https://img.shields.io/npm/v/@alexey-gara/ag-eslint-ts" alt="npm version" />
   </a>
-  <a href="#installation">
-    <img src="https://img.shields.io/badge/bundle%20size-n%2Fa-lightgrey" alt="bundle size (not applicable)" />
-  </a>
   <a href="https://www.npmjs.com/package/@alexey-gara/ag-eslint-ts">
     <img src="https://img.shields.io/npm/dm/@alexey-gara/ag-eslint-ts" alt="npm downloads per month" />
   </a>
