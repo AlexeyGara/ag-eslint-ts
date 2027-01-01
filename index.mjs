@@ -1,5 +1,5 @@
 import esLintTS from "typescript-eslint";
-import stylisticTs from '@stylistic/eslint-plugin-ts';
+import stylistic from '@stylistic/eslint-plugin';
 import importPlugin from 'eslint-plugin-import';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 
@@ -37,7 +37,7 @@ export default esLintTS.config(
 		},
 		plugins: {
 			'import': importPlugin,
-			'@stylistic/ts': stylisticTs,
+			'@stylistic': stylistic,
 		},
 		settings: {
 			'import/resolver': {

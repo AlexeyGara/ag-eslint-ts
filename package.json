@@ -2,38 +2,33 @@
   "name": "@alexey-gara/ag-eslint-ts",
   "version": "1.2.3",
   "description": "Shared opinionated ESLint and TypeScript config with strict rules, clean style, and a great developer experience.",
-  "main": "./index.cjs",
+  "main": "./index.mjs",
   "module": "./index.mjs",
   "exports": {
-    ".": {
-      "import": "./index.mjs",
-      "require": "./index.cjs"
-    },
-    "./architecture": {
-      "import": "./architecture.mjs",
-      "require": "./architecture.cjs"
-    },
-    "./tsconfig.json": "./tsconfig.json",
-    "./tsconfig.v5.json": "./tsconfig.v5.json"
+    ".": "./index.mjs",
+    "./architecture": "./architecture.mjs",
+    "./code-style": "./code-style.mjs",
+    "./tsconfig.json": "./tsconfig.json"
   },
   "files": [
     ".eslint-rules.json",
     "architecture-rules.json",
-    "architecture.cjs",
     "architecture.mjs",
-    "index.cjs",
     "index.mjs",
     "tsconfig.json",
     "tsconfig.base.json",
-    "tsconfig.v5.json"
+    "code-style.mjs",
+    "style/"
   ],
   "type": "module",
   "scripts": {
-    "inspect-eslint": "npx @eslint/config-inspector --config index.mjs",
-    "inspect-eslint:build": "npx @eslint/config-inspector build --config index.mjs",
+    "inspect-eslint": "eslint-config-inspector --config index.mjs",
+    "inspect-eslint:build": "eslint-config-inspector build --config index.mjs",
     "serve": "serve ./.eslint-config-inspector",
     "deploy": "node deploy.js",
-    "test": "node --test test/config-smoke.test.mjs test/config-rules.test.mjs test/config-architecture.test.mjs test/config-tsconfig.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "inspect-style": "eslint-config-inspector --config code-style.mjs",
+    "inspect-style:build": "eslint-config-inspector build --config code-style.mjs --outDir .eslint-config-inspector/style"
   },
   "repository": "https://github.com/AlexeyGara/ag-eslint-ts",
   "homepage": "https://github.com/AlexeyGara/ag-eslint-ts#readme",
@@ -57,17 +52,17 @@
     "eslint-config-typescript",
     "eslint-typescript-config"
   ],
-  "author": "Alexey Gara",
+  "author": "Arcade Gear",
   "license": "MIT",
   "packageManager": "pnpm@10.30.3",
   "peerDependencies": {
-    "eslint": "^8.57.1 || ^9.0.0",
+    "eslint": "^9.0.0",
     "prettier": "^3.5.3",
-    "typescript": ">=4.9.5 <6.0.0"
+    "typescript": "^5.0.0"
   },
   "dependencies": {
     "@eslint/js": "^9.21.0",
-    "@stylistic/eslint-plugin-ts": "^3.1.0",
+    "@stylistic/eslint-plugin": "^5.10.0",
     "eslint-config-prettier": "^10.1.2",
     "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-import": "^2.32.0",

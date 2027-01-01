@@ -1,9 +1,6 @@
 {
-  // Legacy TypeScript 4.9-compatible config.
-  // After all consumers move to TypeScript 5+, remove this file and rename tsconfig.v5.json to tsconfig.json.
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    // Deprecated in TypeScript 5.0 and ineffective from TypeScript 5.5; retained for TypeScript 4.9.
-    "importsNotUsedAsValues": "error"
+    "verbatimModuleSyntax": true
   }
 }
