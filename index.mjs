@@ -52,8 +52,12 @@ export default esLintTS.config(
 	},
 	{
 		name: "ag-eslint TypeScript file naming",
-		files: ["**/*.ts"],
-		ignores: ["**/*.d.ts", "**/dist/**", "**/build/**", "**/temp/**", "**/node_modules/**", "**/vite.config.ts"],
+		files: ["**/*.{ts,mts,cts}"],
+		ignores: [
+			"**/*.d.{ts,mts,cts}", "**/*.config.{ts,mts,cts}",
+			"**/dist/**", "**/build/**", "**/temp/**", "**/node_modules/**",
+		],
+		languageOptions: { parser: esLintTS.parser },
 		plugins: {
 			ag: {
 				meta: { name: "@alexey-gara/ag-eslint-ts" },
