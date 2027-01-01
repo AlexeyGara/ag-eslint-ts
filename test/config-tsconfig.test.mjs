@@ -1,3 +1,5 @@
+// Check compiler diagnostics against the flat consumer fixture.
+// Run with pnpm test. The tests leave the fixture unchanged.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -6,12 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 import ts from 'typescript';
 
-const configType = process.env.TEST_CONFIG ?? 'flat';
-assert.ok(['flat', 'legacy'].includes(configType), 'Unknown TEST_CONFIG: ' + configType);
-
 const testDirectory = fileURLToPath(new URL('.', import.meta.url));
 const projectDirectory = join(testDirectory, '..');
-const consumerDirectory = join(testDirectory, 'fixtures', configType);
+const consumerDirectory = join(testDirectory, 'fixtures', 'flat');
 const consumerConfigPath = join(consumerDirectory, 'tsconfig.json');
 const parsedConsumerConfig = ts.getParsedCommandLineOfConfigFile(consumerConfigPath, {}, {
 	...ts.sys,
@@ -263,7 +262,7 @@ test('covers every compiler option in the tsconfig.base.json Linting section', (
 
 for (const testCase of lintingOptionCases) {
 	const { option, kind, expectedValue, diagnosticCode, forbiddenDiagnosticCode, sourceText } = testCase;
-	test(configType + ' checks TypeScript option "' + option + '"', () => {
+	test('flat checks TypeScript option "' + option + '"', () => {
 		if (kind === 'configured') {
 			assert.equal(compilerOptions[option], expectedValue);
 			return;
@@ -295,21 +294,8 @@ for (const testCase of lintingOptionCases) {
 	});
 }
 
-test(configType + ' requires explicit type-only imports with the configured TS option', () => {
-	const legacyConfigResult = ts.readConfigFile(join(projectDirectory, 'tsconfig.json'), ts.sys.readFile);
-	const ts5ConfigResult = ts.readConfigFile(join(projectDirectory, 'tsconfig.v5.json'), ts.sys.readFile);
-	assert.ifError(legacyConfigResult.error);
-	assert.ifError(ts5ConfigResult.error);
-	assert.equal(legacyConfigResult.config.compilerOptions.importsNotUsedAsValues, 'error');
-	assert.equal(ts5ConfigResult.config.compilerOptions.verbatimModuleSyntax, true);
-
-	const usesVerbatimModuleSyntax = compilerOptions.verbatimModuleSyntax === true;
-	if (!usesVerbatimModuleSyntax) {
-		assert.ok(
-			compilerOptions.importsNotUsedAsValues !== undefined,
-			'Expected importsNotUsedAsValues in the active TypeScript 4.9 config',
-		);
-	}
+test('flat requires explicit type-only imports with the configured TS option', () => {
+	assert.equal(compilerOptions.verbatimModuleSyntax, true);
 
 	const diagnostics = collectDiagnostics(
 		[

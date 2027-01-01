@@ -1,5 +1,7 @@
+// Build both ESLint inspectors and publish the resulting static site to gh-pages.
+// Run npm run deploy only for a manual deployment from a release checkout.
 import {execSync} from 'child_process';
-import { writeFileSync } from 'fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
 const buildPath = `.eslint-config-inspector`;
@@ -9,9 +11,14 @@ const deployWithDotFiles = '--dotfiles';
 try {
 	console.log(`\n--- Starting Build: '${buildPath}' ---`);
 	execSync(`npm run inspect-eslint:build -- --base ${basePath}`, {stdio: 'inherit'});
+	execSync(`npm run inspect-style:build -- --base ${basePath}style/`, {stdio: 'inherit'});
+	for(const site of [buildPath, join(buildPath, 'style')]) {
+		mkdirSync(join(site, 'rules'), { recursive: true });
+		copyFileSync(join(site, 'index.html'), join(site, 'rules', 'index.html'));
+	}
 	console.log(`\n--- Build Finished. ---`);
 
-	// create empty file '.nojekyl' for avoid blocks '/_nuxt/' folder by github's Jekyll
+	// Serve the generated _nuxt assets without Jekyll processing.
 	writeFileSync(join(buildPath, '.nojekyll'), '');
 	console.log('\n.nojekyll created');
 

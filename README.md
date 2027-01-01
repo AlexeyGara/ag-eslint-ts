@@ -16,228 +16,123 @@
   </a>
 </p>
 
----
-
 ## Features
 
-- ✅ Preconfigured **ESLint** rules
-- ✅ Ready-to-use **TypeScript** setup
-- ✅ Integrated **Prettier**
-- ✅ Supports **Flat Config (ESLint v9)**
-- ✅ Backward compatibility with **ESLint v8**
-- ✅ Works with `pnpm` monorepos
-
-[🔗 Explore ESLint configuration and rules](https://alexeygara.github.io/ag-eslint-ts/)
-
----
+- ✅ **Strict TypeScript 5 settings** catch missing returns, unused variables and implicit `any` types.
+- ✅ **[ESLint rules](https://alexeygara.github.io/ag-eslint-ts/rules/)** check naming, type-only imports, return types and unhandled promises.
+- ✅ **[AG-style formatting](#formatting-behavior)** aligns declarations, sorts imports and wraps long expressions in JavaScript and TypeScript, including JSX and TSX. [🔗 Browse the full rule list.](https://alexeygara.github.io/ag-eslint-ts/style/rules/)
+- ✅ **Optional Prettier formatting** is enabled by default. Applying AG-style last turns it off while keeping type-aware checks.
+- ✅ **[Architecture rules](#architecture-checks)** restrict direct Pixi imports and enforce dependency boundaries between application layers.
+- ✅ **[Command-line fixes](#format-files-from-a-terminal)** let you run `eslint --fix` with the standalone style preset without an editor or a `tsconfig.json`.
+- ✅ **Formatting controls** preserve manually arranged code between `@formatter:off` and `@formatter:on` comments.
 
 ## Installation
 
-> [!TIP]
-> Recommended for **ESLint v9 (Flat Config)** and **TypeScript v5.x**:
+Use ESLint 9 with a flat ESM config, TypeScript 5 and Prettier 3. Node 22 and 24 are tested in CI.
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint@9 'typescript@^5' prettier
+pnpm add -D @alexey-gara/ag-eslint-ts eslint@9 'typescript@^5' 'prettier@^3.5.3'
 ```
 
-For older IDEs that do **not support ESLint v9 (Flat Config)** and/or **TypeScript 5.x**
-_(e.g., IDEA 2022.2 and earlier)_:
+## Format files from a terminal
+
+To use the AG-style on its own, save this as `eslint.config.mjs` in your project root.
+
+```js
+import codeStyle from '@alexey-gara/ag-eslint-ts/code-style';
+
+export default codeStyle;
+```
+
+Run the following commands from that directory. The first reports differences, the second writes fixes, and the last checks the result.
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint@8.57.1 typescript@4.9.5 prettier@3.5.3
+pnpm exec eslint src
+pnpm exec eslint src --fix
+pnpm exec eslint src
 ```
 
----
+With npm, use `npx eslint src --fix`. Replace `src` with a file or directory. The standalone preset works without a TypeScript project, editor, or Prettier formatting pass. To use it occasionally alongside a different config, save the example as `eslint.style.mjs` and run `pnpm exec eslint --config eslint.style.mjs src --fix`.
 
-## Usage
+### Combine style and type-aware checks
 
-### ESLint Setup
-
-#### Modern (Flat Config, ESLint v9)
-
-Create `eslint.config.mjs` in the root of your project (next to `package.json`):
+The default export retains its existing Prettier integration. For that setup alone, use `export default agConfig`. To use AG-style formatting, put the style preset last.
 
 ```js
 import agConfig from '@alexey-gara/ag-eslint-ts';
+import codeStyle from '@alexey-gara/ag-eslint-ts/code-style';
 
 export default [
+  { ignores: ['dist/**', 'coverage/**'] },
   ...agConfig,
-  {
-    rules: {
-      // your custom rules here
-    }
-  }
+  ...codeStyle
 ];
 ```
 
-The Pixi and `src`-layer restrictions are included in the standard `agConfig`. IntelliJ IDEA receives them through the project ESLint configuration; it does not load `architecture-rules.json` directly.
+The root preset uses TypeScript project services for TS and TSX. Include these files in your project's tsconfig. The style preset turns off `prettier/prettier` for the supported extensions and keeps the project's quality rules. Running `--fix` with both presets can therefore also change type-only imports, semicolons and other fixable violations. Use the standalone configuration for formatting alone. Avoid a second formatter on the same files.
 
-If you use a different flat config, add the architecture preset to that config:
+### Formatting behavior
+
+| Area | Behavior |
+| --- | --- |
+| File types | TS, TSX, MTS, CTS, JS, JSX, MJS and CJS. The style rules skip `main.ts` at any depth. Other configured checks may still apply. |
+| Whitespace | LF, tabs at four columns, no trailing spaces. Up to one blank line in TS and two in JS. Preserve existing quotes, trailing commas, semicolons and final newline choices when using style alone. |
+| Types and objects | `value:number` and `(x:number) => string`. Use `{ x: 1 }` in TS and `{x: 1}` in JS. Align multiline TS object values and consecutive assignments. |
+| Control flow | `if(x)`, `for(...)`, `catch(e)`. Add braces to conditions, and in TS to loops too. Start `else`, `catch` and the trailing `while` of a braced do-loop on a new line. TS also moves `finally`. |
+| Blocks | Keep short TS blocks where possible. Expand nonempty functions, classes and JS blocks. Separate methods and top-level declarations. |
+| Imports | Sort members and contiguous groups by module name. Preserve bare imports, comments and blank lines as ordering boundaries. Align TS import clauses and split multiple named TS imports. |
+| Wrapping | Target 120 columns, using lists, operators and call chains as breakpoints. Align continuations where possible. Long unbreakable code can still trigger a warning. Comments, URLs, strings, templates and regexes are exempt from the width check. |
+
+Import order can affect modules with initialization logic, including modules with named exports. Separate order-sensitive imports with a blank line or disable `ag-style/imports` in a later config object.
+
+Use matching comment markers to keep manually arranged code. An unmatched opening marker protects through the end of the file.
+
+```ts
+// @formatter:off
+const coordinates = [ 1,  2,  3 ];
+// @formatter:on
+```
+
+Block comments with the same markers work too. The preset uses an ESLint processor for these regions and continuation alignment. Avoid replacing it with another processor for the same files. Unrelated quality diagnostics remain visible.
+
+Wrapping is a set of syntax-aware fixes, not a byte-for-byte recreation of an IDE formatter. The preset leaves token contents, import path selection, code generation, completions and visual guides to the project or editor. Inspect a diff before applying a repo-wide format.
+
+## Architecture checks
+
+The default config includes Pixi and source-layer restrictions. To add just those checks to another flat config, import the single architecture object.
 
 ```js
 import otherConfig from './eslint-base.mjs';
-import agArchitecture from '@alexey-gara/ag-eslint-ts/architecture';
+import architecture from '@alexey-gara/ag-eslint-ts/architecture';
 
-export default [
-  ...otherConfig,
-  agArchitecture,
-];
+export default [...otherConfig, architecture];
 ```
 
----
+## TypeScript setup
 
-#### Legacy (ESLint v8)
-
-For older IDEs without Flat Config support:
-
-Create `.eslintrc.cjs`:
-
-```js
-module.exports = {
-  extends: [
-    require.resolve('@alexey-gara/ag-eslint-ts')
-  ],
-  parserOptions: {
-    tsconfigRootDir: __dirname,
-  },
-  root: true,
-  rules: {
-    // your custom rules here
-  }
-};
-```
-
-The standard legacy config includes architecture restrictions by default. If you use a different legacy config, add `@alexey-gara/ag-eslint-ts/architecture` to its `extends` list.
-
----
-
-### pnpm Compatibility
-
-Before installing dependencies, create a `.npmrc` file in your project root:
-
-```ini
-public-hoist-pattern[]=*eslint*
-public-hoist-pattern[]=*prettier*
-```
-
-> [!NOTE]
-> `pnpm` stores dependencies (like `eslint-plugin-import`) inside a virtual store.  
-> This configuration ensures ESLint can properly resolve plugins.
-
----
-
-### TypeScript Setup
-
-> [!WARNING]
-> For TypeScript 5+, extend `@alexey-gara/ag-eslint-ts/tsconfig.v5.json`, not `tsconfig.json`. The legacy config retains `importsNotUsedAsValues` for TypeScript 4.9; TypeScript 5.5+ ignores that option.
->
-> After support for TypeScript 4.9 is dropped, rename `tsconfig.v5.json` to `tsconfig.json` and remove the legacy config.
-
-For TypeScript 5+:
+Extend the shared compiler settings in `tsconfig.json`. The preset enables `verbatimModuleSyntax`, so use `import type` for type-only imports.
 
 ```json
 {
-  "extends": "@alexey-gara/ag-eslint-ts/tsconfig.v5.json",
-  "compilerOptions": {
-    // your project's TypeScript compiler options
-  },
-  "include": [
-    // files to include
-  ],
-  "exclude": [
-    // files and folders to exclude
-  ]
+  "extends": "@alexey-gara/ag-eslint-ts/tsconfig.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
 }
 ```
 
-For TypeScript 4.9, use `@alexey-gara/ag-eslint-ts/tsconfig.json` in the `extends` field instead.
+## Verify and inspect
 
----
-
-## Example
-
-Minimal project setup:
-
-```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint@9 'typescript@^5' prettier
-```
-
-`eslint.config.mjs`:
-
-```js
-import agConfig from '@alexey-gara/ag-eslint-ts';
-
-export default agConfig;
-```
-
----
-
-## FAQ
-
-### Why do I need `.npmrc`?
-
-Because `pnpm` isolates dependencies.  
-Without hoisting, ESLint may fail to find plugins like `eslint-plugin-import`.
-
----
-
-### Does this work with monorepos?
-
-Yes.  
-This config is designed to work well with `pnpm` workspaces and monorepos.
-
----
-
-### Can I override rules?
-
-Absolutely:
-
-```js
-export default [
-  ...agConfig,
-  {
-    rules: {
-      'no-console': 'warn'
-    }
-  }
-];
-```
-
----
-
-### Do I need Prettier separately?
-
-Yes — Prettier is included in the setup but must still be installed as a dependency.
-
----
+- `pnpm test` exercises the default rules, architecture, compiler diagnostics and style fixes. Style fixtures check that a second pass does not edit the text.
+- `pnpm inspect-eslint` and `pnpm inspect-style` open the default and standalone ESLint Config Inspectors.
+- Pull requests build both inspectors. The release workflow publishes the [default rules](https://alexeygara.github.io/ag-eslint-ts/rules/) on GitHub Pages and adds the AG-style inspector under `/ag-eslint-ts/style/rules/`.
+- [Shared checks](.eslint-rules.json), [architecture boundaries](architecture-rules.json) and [code style](code-style.mjs) can be overridden in later flat config entries.
 
 ## License
 
-[MIT](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/LICENSE)
-
----
-
-## ESLint Rules Overview
-
-This configuration extends multiple rule sets and plugins and is based on:
-- `typescript-eslint` recommended rules
-- `eslint-plugin-import`
-- `@stylistic/eslint-plugin-ts`
-- Base rules: [.eslint-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/.eslint-rules.json)
-- Architecture restrictions: [architecture-rules.json](https://github.com/AlexeyGara/ag-eslint-ts/blob/main/architecture-rules.json)
-- Inspect all rules: [configuration site](https://alexeygara.github.io/ag-eslint-ts/rules)
-
-To see the full resolved list of rules used in your project, run:
-
-```bash
-npx eslint --print-config index.ts
-```
-
-> Replace `index.ts` with any file from your project.
+[MIT](LICENSE)
 
 ## TypeScript Configuration Overview
 
-This package provides strict shared compiler options and version-specific TypeScript presets.
+The shared compiler options are defined in `tsconfig.base.json` and `tsconfig.json`.
 
 ### Target & Environment
 

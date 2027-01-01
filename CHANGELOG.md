@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Breaking changes
+
+- Require ESLint 9 flat config and TypeScript 5. Remove the ESLint 8 CommonJS entry points and the TypeScript 4.9 preset. Replace references to `tsconfig.v5.json` with `tsconfig.json`.
+- Use the unified `@stylistic` plugin namespace for the default member delimiter rule.
+
+### Added
+
+- Export `@alexey-gara/ag-eslint-ts/code-style` for standalone or combined JS/TS formatting via `eslint --fix`. The default preset keeps Prettier.
+- Check formatting idempotence in CI and build a separate rules inspector for the style preset.
+
 ## [1.2.3] - 2026-12-27 — ESLint 9 peer compatibility
 
 ### Fixed
