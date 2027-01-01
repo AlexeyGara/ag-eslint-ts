@@ -1,3 +1,5 @@
+// Check the shared lint rules against the flat consumer fixture.
+// Run with pnpm test. The tests leave the fixture unchanged.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -6,21 +8,18 @@ import { fileURLToPath } from 'node:url';
 
 import { ESLint } from 'eslint';
 
-const configType = process.env.TEST_CONFIG ?? 'flat';
-assert.ok(['flat', 'legacy'].includes(configType), `Unknown TEST_CONFIG: ${configType}`);
-
 const testDirectory = fileURLToPath(new URL('.', import.meta.url));
-const consumerDirectory = join(testDirectory, 'fixtures', configType);
+const consumerDirectory = join(testDirectory, 'fixtures', 'flat');
 const eslint = new ESLint({
 	cwd: consumerDirectory,
-	...(configType === 'flat' ? { overrideConfigFile: 'eslint.config.mjs' } : {}),
+	overrideConfigFile: 'eslint.config.mjs',
 });
 
 const ruleCases = [
 	{ name: 'semicolon required', ruleId: 'semi', code: 'const missingSemi = 1' },
 	{
 		name: 'multiline TypeScript member delimiters',
-		ruleId: '@stylistic/ts/member-delimiter-style',
+		ruleId: '@stylistic/member-delimiter-style',
 		code: [
 			'interface DelimiterExample {',
 			'  first: string,',
@@ -83,7 +82,7 @@ const ruleCases = [
 	},
 ];
 
-test(`covers every non-architecture rule in ${configType}`, () => {
+test(`covers every non-architecture rule in flat`, () => {
 	const configuredRules = JSON.parse(readFileSync(join(testDirectory, '..', '.eslint-rules.json'), 'utf8'));
 	const coveredRules = new Set(ruleCases.map(({ ruleId }) => ruleId));
 	const uncoveredRules = Object.keys(configuredRules).filter((ruleId) => !coveredRules.has(ruleId));
@@ -94,7 +93,7 @@ test(`covers every non-architecture rule in ${configType}`, () => {
 });
 
 for (const { name, ruleId, code } of ruleCases) {
-	test(`${configType} reports ${ruleId} (${name})`, async () => {
+	test(`flat reports ${ruleId} (${name})`, async () => {
 		const results = await eslint.lintText(code, {
 			filePath: join(consumerDirectory, 'index.ts'),
 		});
@@ -102,7 +101,7 @@ for (const { name, ruleId, code } of ruleCases) {
 
 		assert.ok(
 			messages.some((message) => message.ruleId === ruleId),
-			`Expected ${ruleId} for ${name} in ${configType}`,
+			`Expected ${ruleId} for ${name} in flat`,
 		);
 	});
 }

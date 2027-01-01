@@ -17,3 +17,6 @@ runs:
     - name: Build ESLint rules page
       shell: bash
       run: pnpm run inspect-eslint:build --base /ag-eslint-ts/
+    - name: Build opt-in code style rules page
+      shell: bash
+      run: pnpm run inspect-style:build --base /ag-eslint-ts/style/

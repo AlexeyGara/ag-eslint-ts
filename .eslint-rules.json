@@ -1,7 +1,7 @@
 {
   "semi": ["error", "always"],
 
-  "@stylistic/ts/member-delimiter-style": ["error", {
+  "@stylistic/member-delimiter-style": ["error", {
     "multiline": {"delimiter": "semi", "requireLast": true}
   }],
 

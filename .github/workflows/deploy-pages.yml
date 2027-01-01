@@ -1,3 +1,5 @@
+# Publish both ESLint inspectors from the release commit on GitHub Pages.
+# Run on a published release or by manual dispatch for main.
 name: Deploy ESLint rules to GitHub Pages
 
 on:
@@ -28,8 +30,10 @@ jobs:
       - name: Prepare the static site for GitHub Pages
         run: |
           touch .eslint-config-inspector/.nojekyll
-          mkdir -p .eslint-config-inspector/rules
-          cp .eslint-config-inspector/index.html .eslint-config-inspector/rules/index.html
+          for site in .eslint-config-inspector .eslint-config-inspector/style; do
+            mkdir -p "$site/rules"
+            cp "$site/index.html" "$site/rules/index.html"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .eslint-config-inspector

@@ -1,5 +1,5 @@
 // Regression-test the shared filename rule with ESLint's TypeScript parser and real consumer config.
-// Run npm test under each CI matrix entry; the consumer case runs in Flat Config mode.
+// Run npm test to check in-memory modules and lint the flat consumer fixture without edits.
 
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
@@ -11,7 +11,6 @@ import parser from '@typescript-eslint/parser';
 import agConfig from '../index.mjs';
 
 const ruleId = 'ag/typescript-file-name';
-const configType = process.env.TEST_CONFIG ?? 'flat';
 const testDirectory = fileURLToPath(new URL('.', import.meta.url));
 const filenameConfig = agConfig.find((config) => config.rules?.[ruleId]);
 
@@ -42,7 +41,7 @@ const cases = [
 for (const [name, filename, code, expected] of cases) {
 	test(`filename rule ${name}`, () => {
 		assert.ok(filenameConfig, 'The shared flat preset must register the filename rule');
-		const linter = new Linter({ configType: 'flat' });
+		const linter = new Linter();
 		const messages = linter.verify(code, [
 			{ files: ['**/*.{ts,tsx}'], languageOptions: { parser } },
 			filenameConfig,
@@ -52,16 +51,14 @@ for (const [name, filename, code, expected] of cases) {
 	});
 }
 
-if (configType === 'flat') {
-	test('the default consumer flat config reports the direct default arrow regression', async () => {
-		const cwd = join(testDirectory, 'fixtures', 'flat');
-		const eslint = new ESLint({ cwd, overrideConfigFile: 'eslint.config.mjs' });
-		const results = await eslint.lintFiles(['src/WrongName.ts', 'src/right-name.ts']);
-		assert.ok(!results.some(({ fatalErrorCount }) => fatalErrorCount), JSON.stringify(results));
-		const [wrong, right] = results;
-		assert.ok(wrong.filePath.endsWith('WrongName.ts'));
-		assert.ok(right.filePath.endsWith('right-name.ts'));
-		assert.deepEqual(wrong.messages.filter(({ ruleId: id }) => id === ruleId).map(({ messageId }) => messageId), ['utility']);
-		assert.deepEqual(right.messages.filter(({ ruleId: id }) => id === ruleId).map(({ messageId }) => messageId), []);
-	});
-}
+test('the default consumer flat config reports the direct default arrow regression', async () => {
+	const cwd = join(testDirectory, 'fixtures', 'flat');
+	const eslint = new ESLint({ cwd, overrideConfigFile: 'eslint.config.mjs' });
+	const results = await eslint.lintFiles(['src/WrongName.ts', 'src/right-name.ts']);
+	assert.ok(!results.some(({ fatalErrorCount }) => fatalErrorCount), JSON.stringify(results));
+	const [wrong, right] = results;
+	assert.ok(wrong.filePath.endsWith('WrongName.ts'));
+	assert.ok(right.filePath.endsWith('right-name.ts'));
+	assert.deepEqual(wrong.messages.filter(({ ruleId: id }) => id === ruleId).map(({ messageId }) => messageId), ['utility']);
+	assert.deepEqual(right.messages.filter(({ ruleId: id }) => id === ruleId).map(({ messageId }) => messageId), []);
+});
