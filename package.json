@@ -1,6 +1,6 @@
 {
   "name": "@alexey-gara/ag-eslint-ts",
-  "version": "1.2.3",
+  "version": "2.0.0",
   "description": "Shared opinionated ESLint and TypeScript config with strict rules, clean style, and a great developer experience.",
   "main": "./index.mjs",
   "module": "./index.mjs",
