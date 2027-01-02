@@ -4,18 +4,27 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [2.0.0] - 2027-01-02 — TypeScript file naming and AG-style formatting
+
 ### Breaking changes
 
-- Require ESLint 9 flat config and TypeScript 5. Remove the ESLint 8 CommonJS entry points and the TypeScript 4.9 preset. Replace references to `tsconfig.v5.json` with `tsconfig.json`.
-- Use the unified `@stylistic` plugin namespace for the default member delimiter rule.
+- Require ESLint 9 flat config and TypeScript 5. The default and architecture presets now use ESM only. See [Upgrading from 1.x](README.md#upgrading-from-1x).
+- Replace `@alexey-gara/ag-eslint-ts/tsconfig.v5.json` with `@alexey-gara/ag-eslint-ts/tsconfig.json`. The shared config enables `verbatimModuleSyntax`.
+- Update rule overrides from `@stylistic/ts/member-delimiter-style` to `@stylistic/member-delimiter-style`.
+- Enable [`ag/typescript-file-name`](README.md#typescript-file-naming) by default for `.ts`, `.mts` and `.cts`. Existing projects may see new errors. Rename files and update imports manually, or set the rule to `off` in a later config entry.
 
 ### Added
 
-- Enable [`ag/typescript-file-name`](README.md#typescript-file-naming) by default for `.ts`, `.mts` and `.cts`. Existing projects may see new lint errors. Rename affected files and update imports manually, or set the rule to `off` in a later config entry.
-- Match filenames to PascalCase classes, enums and `as const` objects. Allow private helpers and directly related exports alongside enums and constant objects. Exported arrays must reference the primary entity in their values.
+- Check PascalCase filenames for public classes, enums and primary `as const` objects. Allow private helpers and directly related companion exports. Exported arrays alongside an enum or constant object must reference it in their values.
 - Check kebab-case utility modules, including direct default arrow exports. Allow PascalCase and kebab-case test and spec names. Skip declaration files, TSX, tool configs and build directories.
-- Export `@alexey-gara/ag-eslint-ts/code-style` for standalone or combined JS/TS formatting via `eslint --fix`. The default preset keeps Prettier.
-- Check formatting idempotence in CI and build a separate rules inspector for the style preset.
+- Export [AG-style](README.md#ag-style-formatting) through `@alexey-gara/ag-eslint-ts/code-style`. Run `eslint --fix` on JavaScript, TypeScript, JSX and TSX without an editor or a TypeScript project. The preset sorts imports, aligns declarations, wraps expressions and respects `@formatter:off` and `@formatter:on`.
+- Keep Prettier enabled by default. Applying AG-style last disables `prettier/prettier` for supported files while retaining the default quality checks.
+
+### Documentation and CI
+
+- Link each README feature to its own examples, limits and setup instructions.
+- Test ESLint 9 with TypeScript 5.0 and 5.9 on Node.js 22 and 24. Check that running formatting fixes twice produces the same result.
+- Build separate Config Inspectors for the default and AG-style presets on pull requests and deploy both to GitHub Pages on release.
 
 ## [1.2.3] - 2026-12-27 — ESLint 9 peer compatibility
 

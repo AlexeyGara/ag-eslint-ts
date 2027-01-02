@@ -31,13 +31,19 @@ Use Prettier by default or run AG-style from the command line on JavaScript and 
 Install the package and its peers as development dependencies. The configuration runs in Node.js and adds no code to your application bundle. CI tests Node.js 22 and 24.
 
 ```bash
-pnpm add -D @alexey-gara/ag-eslint-ts eslint@9 'typescript@^5' 'prettier@^3.5.3'
+pnpm add -D @alexey-gara/ag-eslint-ts@2 eslint@9 'typescript@^5' 'prettier@^3.5.3'
 ```
 
-> [!NOTE]
-> Version [1.2.3](https://github.com/AlexeyGara/ag-eslint-ts/tree/v1.2.3) predates the filename rule, `/code-style` and the unified TypeScript 5 config. To try these features before release, run `pnpm pack` from the checkout containing them. In your project, replace `@alexey-gara/ag-eslint-ts` in the install command above with the path to the generated `.tgz` file.
-
 Prettier is a required peer even when you turn off its ESLint rule. Choose one formatter per file to avoid conflicting edits.
+
+### Upgrading from 1.x
+
+1. Install the dependencies above. Use the [ESM flat config](#usage) in `eslint.config.mjs`. Version 2 removes the CommonJS presets.
+2. If you extended `@alexey-gara/ag-eslint-ts/tsconfig.v5.json`, switch to [`@alexey-gara/ag-eslint-ts/tsconfig.json`](#typescript-settings). The shared config enables `verbatimModuleSyntax`. Use `import type` and `export type` for types.
+3. Rename any `@stylistic/ts/member-delimiter-style` override to `@stylistic/member-delimiter-style`.
+4. Run `pnpm exec eslint src` to review [filename errors](#typescript-file-naming). Rename files and update imports manually, or disable this rule while you migrate.
+
+The default preset keeps Prettier. To switch formatters, [apply AG-style last](#optional-prettier-formatting) or [run it on its own](#command-line-fixes).
 
 ## Usage
 
@@ -160,7 +166,7 @@ Import order can affect module initialization, even with named exports. Separate
 
 Wrapping depends on syntax and can differ from an IDE formatter. The preset leaves token contents, import path selection, code generation, completions and visual guides to your project or editor.
 
-Run `pnpm inspect-style` in the repository to explore the rules locally. The release workflow publishes the [AG-style rule list](https://alexeygara.github.io/ag-eslint-ts/style/rules/) with the first release that includes the preset.
+Explore the [AG-style rule list](https://alexeygara.github.io/ag-eslint-ts/style/rules/) for the published release or run `pnpm inspect-style` in a local checkout.
 
 ### Optional Prettier formatting
 
