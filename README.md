@@ -19,6 +19,7 @@ Use Prettier by default or run AG-style from the command line on JavaScript and 
 
 - 🛡️ **[TypeScript settings](#typescript-settings)** catch missing returns, unused variables and implicit `any` types at compile time.
 - 🔎 **[ESLint rules](#eslint-rules)** check naming, type-only imports, return types and unhandled promises in TS and TSX.
+- 📁 **[TypeScript file naming](#typescript-file-naming)** checks PascalCase filenames for public entities and kebab-case filenames for utilities.
 - 🎨 **[AG-style formatting](#ag-style-formatting)** aligns declarations, sorts imports and wraps long expressions in JavaScript and TypeScript, including JSX and TSX.
 - 🔀 **[Optional Prettier formatting](#optional-prettier-formatting)** runs by default and switches off when you apply AG-style last.
 - 🧱 **[Architecture rules](#architecture-rules)** block direct Pixi imports and enforce dependency boundaries between application layers.
@@ -34,7 +35,7 @@ pnpm add -D @alexey-gara/ag-eslint-ts eslint@9 'typescript@^5' 'prettier@^3.5.3'
 ```
 
 > [!NOTE]
-> Version [1.2.3](https://github.com/AlexeyGara/ag-eslint-ts/tree/v1.2.3) predates `/code-style` and the unified TypeScript 5 config. To try the examples on this branch before the next release, run `pnpm pack` in a checkout of `develop` and install the generated `.tgz` in your project in place of `@alexey-gara/ag-eslint-ts` in the command above.
+> Version [1.2.3](https://github.com/AlexeyGara/ag-eslint-ts/tree/v1.2.3) predates the filename rule, `/code-style` and the unified TypeScript 5 config. To try these features before release, run `pnpm pack` from the checkout containing them. In your project, replace `@alexey-gara/ag-eslint-ts` in the install command above with the path to the generated `.tgz` file.
 
 Prettier is a required peer even when you turn off its ESLint rule. Choose one formatter per file to avoid conflicting edits.
 
@@ -87,7 +88,59 @@ The default preset uses the TypeScript project service for TS and TSX. It requir
 
 [Browse the published ESLint rules](https://alexeygara.github.io/ag-eslint-ts/rules/) in Config Inspector. For this checkout, run `pnpm inspect-eslint` from the repository root. Override individual [shared rules](.eslint-rules.json) in a later flat config entry.
 
-From a checkout with development dependencies installed, run `pnpm test` to verify the default rules, architecture boundaries, compiler diagnostics and style fixes. The style tests check that a second pass leaves the result unchanged. Pull requests also build both Config Inspectors.
+From a checkout with development dependencies installed, run `pnpm test` to verify the default rules, filename conventions, architecture boundaries, compiler diagnostics and style fixes. The style tests check that a second pass leaves the result unchanged. Pull requests also build both Config Inspectors.
+
+### TypeScript file naming
+
+The default preset enables [`ag/typescript-file-name`](rules/typescript-file-name.mjs) as an error for `.ts`, `.mts` and `.cts`. It suggests names without renaming files or rewriting imports. The standalone AG-style and architecture presets skip this check.
+
+| Module | ✅ Valid filename | ❌ Invalid filename |
+| --- | --- | --- |
+| `export class GameLoop {}` | `GameLoop.ts` | `game-loop.ts` |
+| `export const Player = class InternalPlayer {}` | `Player.mts` | `InternalPlayer.mts` |
+| `export const Phase = { Logic: 0 } as const` | `Phase.ts` | `phase.ts` |
+| `export default (): number => 42;` | `format-time.ts` | `FormatTime.ts` |
+| Types or interfaces only | `game-types.cts` | `GameTypes.cts` |
+| Tests and specs | `Player.test.ts`, `math-utils.spec.ts` | `math_utils.test.ts` |
+
+Give each public class, enum or primary `as const` object its own file. Match its PascalCase name exactly, including acronyms and digits such as `URLParser` and `Matrix2D`. Private helpers can stay in the module. Exporting a helper later with `export { helper }` makes it public.
+
+A named class inside a factory does not determine the filename. A factory that returns `class {}` triggers `anonymousClass`. Give the class a name or assign the expression to a named variable.
+
+#### Keep related exports together
+
+In `Phase.ts`, the type, order and labels can stay with `Phase` because each references it directly.
+
+```ts
+export const Phase = { Logic: 0, Render: 1 } as const;
+export type Phase = (typeof Phase)[keyof typeof Phase];
+
+export const order: Phase[] = [Phase.Logic, Phase.Render];
+export const labels = {
+  [Phase.Logic]: "Logic",
+  [Phase.Render]: "Render",
+} as const satisfies Record<Phase, string>;
+```
+
+An array exported alongside an enum or constant object needs a direct reference to that entity in its **value**. For example, `export const order: Phase[] = [];` fails because only the annotation mentions `Phase`. A local array can hold unrelated data. Derived constants such as `Object.keys(Phase)` and `Object.values(Phase)` are also allowed.
+
+#### Scope and overrides
+
+- Utility modules use kebab-case. Test and spec names accept either kebab-case or PascalCase before `.test` or `.spec`.
+- `index.ts` can re-export symbols and `main.ts` can start the application. Declaring `export class GameLoop {}` in either file still requires `GameLoop.ts`.
+- The rule skips TSX, declaration files (`.d.ts`, `.d.mts`, `.d.cts`), `*.config.ts` and its `.mts` and `.cts` variants, and files under `dist`, `build`, `temp` or `node_modules`.
+- The default preset separately forbids enums in TS and TSX through `no-restricted-syntax`. Disabling that restriction leaves filename checks in place.
+
+To disable filename checks only, put this override last in `eslint.config.mjs`.
+
+```js
+import agConfig from '@alexey-gara/ag-eslint-ts';
+
+export default [
+  ...agConfig,
+  { rules: { 'ag/typescript-file-name': 'off' } }
+];
+```
 
 ### AG-style formatting
 

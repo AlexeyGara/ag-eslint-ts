@@ -18,7 +18,8 @@
     "tsconfig.json",
     "tsconfig.base.json",
     "code-style.mjs",
-    "style/"
+    "style/",
+    "rules/typescript-file-name.mjs"
   ],
   "type": "module",
   "scripts": {

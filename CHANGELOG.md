@@ -11,6 +11,9 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Enable [`ag/typescript-file-name`](README.md#typescript-file-naming) by default for `.ts`, `.mts` and `.cts`. Existing projects may see new lint errors. Rename affected files and update imports manually, or set the rule to `off` in a later config entry.
+- Match filenames to PascalCase classes, enums and `as const` objects. Allow private helpers and directly related exports alongside enums and constant objects. Exported arrays must reference the primary entity in their values.
+- Check kebab-case utility modules, including direct default arrow exports. Allow PascalCase and kebab-case test and spec names. Skip declaration files, TSX, tool configs and build directories.
 - Export `@alexey-gara/ag-eslint-ts/code-style` for standalone or combined JS/TS formatting via `eslint --fix`. The default preset keeps Prettier.
 - Check formatting idempotence in CI and build a separate rules inspector for the style preset.
 
