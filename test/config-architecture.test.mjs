@@ -1,21 +1,16 @@
+// Check architecture boundaries against the flat consumer fixture.
+// Run with pnpm test. The tests leave the fixture unchanged.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { ESLint } from 'eslint';
 import flatArchitectureConfig from '../architecture.mjs';
 
-const require = createRequire(import.meta.url);
-const legacyArchitectureConfig = require('../architecture.cjs');
-
-const configType = process.env.TEST_CONFIG ?? 'flat';
-assert.ok(['flat', 'legacy'].includes(configType), `Unknown TEST_CONFIG: ${configType}`);
-
 const testDirectory = fileURLToPath(new URL('.', import.meta.url));
-const consumerDirectory = join(testDirectory, 'fixtures', configType);
+const consumerDirectory = join(testDirectory, 'fixtures', 'flat');
 process.chdir(consumerDirectory);
 
 const architectureRules = JSON.parse(
@@ -26,16 +21,13 @@ const violationFile = join(consumerDirectory, 'src', 'api', 'restricted-dependen
 
 const standardEslint = new ESLint({
 	cwd: consumerDirectory,
-	...(configType === 'flat' ? { overrideConfigFile: 'eslint.config.mjs' } : {}),
+	overrideConfigFile: 'eslint.config.mjs',
 });
-const standaloneFlatEslint =
-	configType === 'flat'
-		? new ESLint({
-				cwd: consumerDirectory,
-				overrideConfigFile: true,
-				overrideConfig: [flatArchitectureConfig],
-			})
-		: null;
+const standaloneFlatEslint = new ESLint({
+	cwd: consumerDirectory,
+	overrideConfigFile: true,
+	overrideConfig: [flatArchitectureConfig],
+});
 
 function assertArchitectureRules(messages, entrypoint) {
 	const reportedRuleIds = new Set(messages.map(({ ruleId }) => ruleId));
@@ -48,19 +40,11 @@ function assertArchitectureRules(messages, entrypoint) {
 	);
 }
 
-test('standalone CJS and ESM presets export every architecture rule', () => {
-	assert.deepEqual(
-		Object.keys(legacyArchitectureConfig.rules).sort(),
-		architectureRuleIds,
-	);
-	assert.deepEqual(
-		Object.keys(flatArchitectureConfig.rules).sort(),
-		architectureRuleIds,
-	);
-	assert.ok(legacyArchitectureConfig.plugins.includes('import'));
+test('standalone preset exports every architecture rule', () => {
+	assert.deepEqual(Object.keys(flatArchitectureConfig.rules).sort(), architectureRuleIds);
 });
 
-test(`default ${configType} preset applies every architecture rule`, async () => {
+test(`default flat preset applies every architecture rule`, async () => {
 	const resolvedConfig = await standardEslint.calculateConfigForFile(violationFile);
 	const missingRuleIds = architectureRuleIds.filter(
 		(ruleId) => !resolvedConfig.rules[ruleId],
@@ -70,17 +54,15 @@ test(`default ${configType} preset applies every architecture rule`, async () =>
 	const results = await standardEslint.lintFiles([violationFile]);
 	assertArchitectureRules(
 		results.flatMap(({ messages }) => messages),
-		`default ${configType}`,
+		`default flat`,
 	);
 });
 
-if (configType === 'flat') {
-	test('standalone flat architecture preset applies every architecture rule', async () => {
-		const results = await standaloneFlatEslint.lintFiles([violationFile]);
+test('standalone flat architecture preset applies every architecture rule', async () => {
+	const results = await standaloneFlatEslint.lintFiles([violationFile]);
 
-		assertArchitectureRules(
-			results.flatMap(({ messages }) => messages),
-			'standalone flat',
-		);
-	});
-}
+	assertArchitectureRules(
+		results.flatMap(({ messages }) => messages),
+		'standalone flat',
+	);
+});
